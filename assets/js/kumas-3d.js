@@ -65,9 +65,9 @@ varying vec3 vNormal;
 varying float vYuk;
 
 float dalga(vec2 p, float t) {
-    float z = 0.34 * sin(p.x * 0.9 + t * 0.55) * cos(p.y * 0.7 + t * 0.4);
-    z += 0.20 * sin(p.x * 1.7 - p.y * 1.1 + t * 0.9);
-    z += 0.07 * sin(p.x * 3.9 + p.y * 2.7 + t * 1.5);
+    float z = 0.52 * sin(p.x * 0.8 + t * 0.5) * cos(p.y * 0.55 + t * 0.33);
+    z += 0.30 * sin(p.x * 1.45 - p.y * 0.85 + t * 0.8);
+    z += 0.06 * sin(p.x * 3.6 + p.y * 2.8 + t * 1.4);
     float d = distance(p, uFare);
     z += uFareGuc * 0.28 * exp(-d * d * 0.6) * sin(d * 3.2 - t * 3.0);
     return z;
@@ -105,11 +105,12 @@ void main() {
     vec3 renk = mix(b, a, m);
 
     vec3 n = normalize(vNormal);
-    vec3 L = normalize(vec3(-0.45, 0.55, 0.8));
-    float dif = 0.5 + 0.62 * max(dot(n, L), 0.0);
-    float parilti = pow(1.0 - max(n.z, 0.0), 2.0) * 0.55;           // kadife benzeri kenar parlaması
-    float gol = smoothstep(-0.55, 0.35, vYuk);                         // çukurlarda gölge
-    renk = renk * dif * mix(0.62, 1.05, gol) + parilti * vec3(1.0, 0.93, 0.82) * 0.35;
+    vec3 L = normalize(vec3(-0.62, 0.62, 0.48));
+    float dif = 0.3 + 0.95 * max(dot(n, L), 0.0);
+    float parlak = pow(max(dot(reflect(-L, n), vec3(0.0, 0.0, 1.0)), 0.0), 14.0) * 0.22; // sırtlarda ışık
+    float parilti = pow(1.0 - max(n.z, 0.0), 2.0) * 0.5;               // kadife benzeri kenar parlaması
+    float gol = smoothstep(-0.8, 0.45, vYuk);                           // çukurlarda gölge
+    renk = renk * dif * mix(0.5, 1.08, gol) + (parlak + parilti * 0.3) * vec3(1.0, 0.94, 0.84);
     gl_FragColor = vec4(renk, 1.0);
 }`;
 
@@ -144,8 +145,8 @@ async function dalgaliKumas(THREE, el) {
         },
     });
     const kumas = new THREE.Mesh(geo, mat);
-    kumas.rotation.x = -0.32;
-    kumas.rotation.z = 0.08;
+    kumas.rotation.x = -0.5;
+    kumas.rotation.z = 0.06;
     sahne.add(kumas);
 
     function boyutla() {
@@ -156,8 +157,8 @@ async function dalgaliKumas(THREE, el) {
         kamera.position.z = kamera.aspect < 1 ? 7.2 : 9 / Math.min(kamera.aspect / 1.6, 1.25);
         kamera.updateProjectionMatrix();
         // Desen kareleri kare kalsın (düzlem 16×10): x/y tekrar oranı 1.6
-        if (kamera.aspect < 1) mat.uniforms.uTekrar.value.set(4.2, 2.6);
-        else mat.uniforms.uTekrar.value.set(2.6, 1.6);
+        if (kamera.aspect < 1) mat.uniforms.uTekrar.value.set(5.2, 3.25);
+        else mat.uniforms.uTekrar.value.set(3.6, 2.25);
     }
     boyutla();
     new ResizeObserver(boyutla).observe(el);
@@ -265,8 +266,8 @@ void main() {
     if (s <= uAcik) {
         // yerde serili kısım: topa yaklaştıkça hafif kabarır
         float yakin = smoothstep(uAcik - 0.9, uAcik, s);
-        float kabar = 0.012 * sin(s * 5.0 + w * 2.5) * (1.0 - yakin);
-        p = vec3(s, 0.002 + kabar + yakin * yakin * 0.004, w);
+        float kabar = 0.007 * (1.0 + sin(s * 5.0 + w * 2.5)) * (1.0 - yakin); // zeminin altına inmez
+        p = vec3(s, 0.004 + kabar + yakin * yakin * 0.004, w);
         n = vec3(0.0, 1.0, 0.0);
         vIc = 1.0;
     } else {
@@ -324,6 +325,8 @@ void main() {
     float sg = smoothstep(uBas - 0.1, uBas + 0.2, vKonum.x) * smoothstep(uTopX + 0.1, uTopX - 0.3, vKonum.x)
              * smoothstep(uEn * 0.5 + 0.12, uEn * 0.5 - 0.02, abs(vKonum.z));
     c *= 1.0 - 0.55 * tg - 0.25 * sg;
+    // uzakta arka plan rengine karışır: ufuk çizgisi görünmez
+    c = mix(c, vec3(0.102, 0.090, 0.078), smoothstep(7.0, 16.0, length(vKonum - cameraPosition)));
     gl_FragColor = vec4(c, 1.0);
 }`;
 const ZEMIN_VS = /* glsl */`
@@ -386,7 +389,7 @@ async function topAcilimi(THREE, el) {
         vertexShader: ZEMIN_VS, fragmentShader: ZEMIN_FS,
         uniforms: { uTopX: { value: 0 }, uTopR: { value: 0.3 }, uAcik: { value: 0 }, uBas: { value: BAS }, uEn: { value: EN } },
     });
-    const zemin = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), zeminMat);
+    const zemin = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), zeminMat);
     zemin.rotation.x = -Math.PI / 2;
     sahne.add(zemin);
 
@@ -437,8 +440,8 @@ async function topAcilimi(THREE, el) {
         zeminMat.uniforms.uTopR.value = rDis;
         // Kamera topu takip eder, açıldıkça geri çekilir
         if (MOBIL) {
-            hedefNokta.set(topX - 0.35 - e * 1.8, 0.55, 0);
-            kamera.position.set(topX - 1.3 - e * 2.6, 1.7 + e * 2.4, 3.3 + e * 3.6);
+            hedefNokta.set(topX - 0.05 - e * 1.3, 0.5, 0);
+            kamera.position.set(topX - 1.0 - e * 2.0, 1.7 + e * 2.4, 3.4 + e * 3.6);
         } else {
             hedefNokta.set(topX - 1.1 - e * 2.4, 0.15, 0);
             kamera.position.set(topX - 2.6 - e * 3.2, 1.25 + e * 2.1, 2.6 + e * 3.4);
@@ -473,6 +476,9 @@ bostaCalistir(async () => {
     let THREE;
     try { THREE = await import('../vendor/three.module.min.js'); }
     catch (e) { console.warn('3B kütüphane yüklenemedi', e); document.documentElement.classList.add('webgl-yok'); return; }
+    // Renkleri olduğu gibi kullanıyoruz (dokular ve çıktı doğrusal dönüşümsüz);
+    // aksi halde onaltılık renkler koyulaşır.
+    THREE.ColorManagement.enabled = false;
     if (hero) dalgaliKumas(THREE, hero).catch((e) => console.warn('Dalgalı kumaş', e));
     if (top) topAcilimi(THREE, top).catch((e) => console.warn('Top açılımı', e));
 });
