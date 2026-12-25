@@ -11,12 +11,10 @@ const AZ_HAREKET = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const MOBIL = window.matchMedia('(max-width: 767px)').matches;
 const DOKU_BOYU = MOBIL ? 512 : 1024;
 
+// Toptan bölümündeki topta seçilebilen kumaşlar (yalnızca net dokular)
 export const DOKULAR = [
     { ad: 'sal', etiket: 'Şal desen goblen' },
-    { ad: 'kilim', etiket: 'Kilim desen' },
-    { ad: 'damask', etiket: 'Topkapı damask' },
-    { ad: 'kadife', etiket: 'Panama kadife' },
-    { ad: 'cicekli', etiket: 'Çiçekli goblen' },
+    { ad: 'damask', etiket: 'Damask' },
 ];
 
 // Giriş bölümündeki kumaşlar: orijinal çekimlerin en net karelerinden (hd: en büyük sürüm)
