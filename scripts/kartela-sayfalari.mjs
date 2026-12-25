@@ -28,7 +28,7 @@ const kucuk = (s) => s.toLocaleLowerCase('tr');
 
 function sayfa(k) {
     const ad = adMetni(k.ad);
-    const baslik = `${ad} ${k.seoTur}${k.renk ? `, ${k.renk} Renk` : ''} | Zen Kumaş Bursa`;
+    const baslik = `${ad} ${k.seoTur}${k.renk ? `, ${k.renk} Renk` : ''} | Zen Tekstil Bursa`;
     const aciklama = `${k.uzun} Bursa'dan top ve metre ile satış, Türkiye'nin her yerine kargo. Fiyat ve numune için WhatsApp'tan yazın.`;
     const url = `${SITE}/kartela/${k.slug}.html`;
     const ogResim = `${SITE}/assets/kartela/og/${k.id}.jpg`;
@@ -39,7 +39,7 @@ function sayfa(k) {
             {
                 '@type': 'WebPage', '@id': url, url, name: baslik, description: aciklama, inLanguage: 'tr-TR',
                 primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/assets/kartela/img/${k.id}-800.webp`, width: 800, height: 1000, caption: `${ad} kartelası` },
-                isPartOf: { '@type': 'WebSite', name: 'Zen Kumaş', url: `${SITE}/` },
+                isPartOf: { '@type': 'WebSite', name: 'Zen Tekstil', url: `${SITE}/` },
                 breadcrumb: { '@id': `${url}#yol` },
             },
             {
@@ -66,7 +66,7 @@ function sayfa(k) {
     <link rel="canonical" href="${url}" />
     <link rel="icon" href="../favicon.ico" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Zen Kumaş" />
+    <meta property="og:site_name" content="Zen Tekstil" />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:title" content="${esc(baslik)}" />
     <meta property="og:description" content="${esc(aciklama)}" />
@@ -86,9 +86,9 @@ function sayfa(k) {
     <!-- Bu sayfa scripts/kartela-sayfalari.mjs ile üretildi; elle değiştirmeyin. -->
     <header class="nav-dark sticky top-0 z-50 bg-ink text-cream border-b border-white/10">
         <div class="max-w-7xl mx-auto flex items-center justify-between px-4 lg:px-8 h-16 lg:h-20">
-            <a href="../index.html" class="flex items-center gap-3 shrink-0" aria-label="Zen Kumaş ana sayfa">
+            <a href="../index.html" class="flex items-center gap-3 shrink-0" aria-label="Zen Tekstil ana sayfa">
                 <img src="../assets/images/zen-logo-128.webp" width="48" height="48" alt="" class="zen-logo-img">
-                <span class="font-display text-xl lg:text-2xl font-bold tracking-wide">ZEN <span class="text-bronze-light">KUMAŞ</span></span>
+                <span class="font-display text-xl lg:text-2xl font-bold tracking-wide">ZEN <span class="text-bronze-light">TEKSTİL</span></span>
             </a>
             <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-medium text-[15px]" aria-label="Ana menü">
                 <a href="../index.html" class="nav-link">Ana Sayfa</a>
@@ -146,7 +146,7 @@ function sayfa(k) {
 
     <footer class="bg-ink text-cream/70 py-10 border-t-4 border-bronze">
         <div class="max-w-6xl mx-auto px-4 lg:px-8 text-sm leading-relaxed">
-            <p class="font-display text-lg text-cream">Zen Kumaş</p>
+            <p class="font-display text-lg text-cream">Zen Tekstil</p>
             <p class="mt-2">Altınova Fuar Cad. No:61, Ofis 5236, Osmangazi / Bursa · <a href="tel:+905327081625" class="hover:text-cream">0 (532) 708 16 25</a></p>
             <p class="mt-1">Pzt–Cum 09:00–18:00 · Cmt 09:00–13:00</p>
         </div>

@@ -1,5 +1,5 @@
 // ============================================================
-// Zen Kumaş - Ürün Listeleme (Aşama 3)
+// Zen Tekstil - Ürün Listeleme (Aşama 3)
 // Yalnızca admin/urunler.html üzerinde çalışır.
 // Gerçek uçlar: GET /api/admin/kumaslar, GET /api/admin/kumaslar/kategoriler,
 // POST /api/admin/kumaslar/:id/taslak, POST /api/admin/kumaslar/:id/yayinla,

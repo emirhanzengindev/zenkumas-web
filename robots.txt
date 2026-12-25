@@ -1,4 +1,4 @@
-# Zen Kumaş — arama motoru yapılandırması
+# Zen Tekstil — arama motoru yapılandırması
 # Yönetim paneli taranmaz.
 # Giriş/kayıt sayfaları burada ENGELLENMEZ: sayfalardaki <meta name="robots"
 # content="noindex"> etiketini Google'ın görebilmesi için taranabilir olmalılar.

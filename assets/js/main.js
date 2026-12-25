@@ -1,5 +1,5 @@
 // ============================================================
-// Zen Kumaş - Main JavaScript
+// Zen Tekstil - Main JavaScript
 // Merkezi script: header, kullanıcı alanı, slider, kumaş kartları,
 // filtreleme ve chatbot tüm sayfalarda bu dosyadan yönetilir.
 // ============================================================
@@ -341,7 +341,7 @@ async function loadSlider(fabrics) {
                 <div class="slide-content relative z-10 h-full flex flex-col justify-end p-8 md:p-14 max-w-2xl">
                     <p class="text-xs md:text-sm font-semibold uppercase tracking-[0.25em] text-bronze-light mb-3">Yeni Koleksiyon</p>
                     <h2 class="font-display text-3xl md:text-5xl font-bold text-cream text-shadow-hero mb-3">${esc(fabric.isim)}</h2>
-                    <p class="text-sm md:text-base text-cream/90 leading-relaxed mb-6">${esc(fabric.aciklama || 'Zen Kumaş koleksiyonundan seçkin döşemelik kumaş.')}</p>
+                    <p class="text-sm md:text-base text-cream/90 leading-relaxed mb-6">${esc(fabric.aciklama || 'Zen Tekstil koleksiyonundan seçkin döşemelik kumaş.')}</p>
                     <div>
                         <a href="kumaslar.html" class="inline-flex items-center gap-2 bg-bronze hover:bg-bronze-dark text-white text-sm font-semibold px-6 py-3 rounded-full transition shadow-lifted">
                             Koleksiyonu Gör
@@ -744,7 +744,7 @@ function initializeChatbot() {
         if (e.key === 'Enter') sendMessage();
     });
 
-    addMessage("Merhaba 👋 Zen Kumaş'a hoş geldiniz. Size nasıl yardımcı olabilirim?", "bot");
+    addMessage("Merhaba 👋 Zen Tekstil'e hoş geldiniz. Size nasıl yardımcı olabilirim?", "bot");
     addQuickChips(['Kumaşlar', 'Fiyat', 'Teslimat', 'İletişim']);
 }
 
@@ -813,7 +813,7 @@ function botReply(userMsg) {
     let response = "Bunu anlayamadım, dilerseniz iletişim sayfamızdan bize ulaşabilirsiniz. 🌸";
 
     const responses = [
-        { keys: ["merhaba", "selam", "iyi günler"], text: "Merhaba 👋 Zen Kumaş'a hoş geldiniz. Kumaş, fiyat, teslimat gibi konularda yardımcı olabilirim." },
+        { keys: ["merhaba", "selam", "iyi günler"], text: "Merhaba 👋 Zen Tekstil'e hoş geldiniz. Kumaş, fiyat, teslimat gibi konularda yardımcı olabilirim." },
         { keys: ["kumaş", "çeşit", "vitrin", "koleksiyon"], text: "Soho, Babyface, Yönsüz Luna, Coco, Otto, Anka, Puffy, Zuma ve Santa koleksiyonlarımız mevcut. <a href='kumaslar.html' class='underline font-semibold'>Kumaşlar</a> sayfasından inceleyebilirsiniz." },
         { keys: ["fiyat", "price", "kaç lira", "ne kadar"], text: "Fiyatlarımız kumaş türüne ve metrajına göre değişiyor. Top alımlarda özel fiyat veriyoruz. Detay için: 0 (532) 708 16 25" },
         { keys: ["adres", "nerede", "konum"], text: "Adresimiz: Altınova Fuar Caddesi No:61 Ofis No 5236, Osmangazi/Bursa." },
