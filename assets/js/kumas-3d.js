@@ -23,7 +23,6 @@ export const DOKULAR = [
 export const HERO_DOKULAR = [
     { ad: 'sal', etiket: 'Şal desen goblen', hd: 1024 },
     { ad: 'damask', etiket: 'Damask', hd: 2048 },
-    { ad: 'cicekli', etiket: 'Çiçekli goblen', hd: 1024 },
 ];
 
 function bostaCalistir(fn) {
