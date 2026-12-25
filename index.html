@@ -54,6 +54,9 @@
     <script src="assets/js/theme.js"></script>
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/yeni-tasarim.css" />
+    <link rel="preload" as="image" href="assets/textures/sal-1024.webp" media="(min-width: 768px)" />
+    <link rel="preload" as="image" href="assets/textures/sal-512.webp" media="(max-width: 767px)" />
 </head>
 <body class="bg-cream text-ink">
 
@@ -61,12 +64,14 @@
     <header id="site-header" class="nav-dark sticky top-0 z-50 bg-ink text-cream border-b border-white/10">
         <div class="max-w-7xl mx-auto flex items-center justify-between px-4 lg:px-8 h-16 lg:h-20">
             <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Zen Kumaş ana sayfa">
-                <span class="w-10 h-10 rounded-full bg-cream text-ink flex items-center justify-center font-display text-xl font-bold">Z</span>
+                <img src="assets/images/zen-logo-128.webp" width="48" height="48" alt="" class="zen-logo-img">
                 <span class="font-display text-xl lg:text-2xl font-bold tracking-wide">ZEN <span class="text-bronze-light">KUMAŞ</span></span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-8 font-medium text-[15px]" aria-label="Ana menü">
+            <nav class="hidden md:flex items-center gap-5 lg:gap-8 font-medium text-[15px]" aria-label="Ana menü">
                 <a href="index.html" class="nav-link" data-nav="index">Ana Sayfa</a>
+                <a href="#kartelalar" class="nav-link">Kartelalar</a>
+                <a href="#toptan" class="nav-link hidden lg:inline">Toptan</a>
                 <a href="kumaslar.html" class="nav-link" data-nav="kumaslar">Kumaşlar</a>
                 <a href="hakkimizda.html" class="nav-link" data-nav="hakkimizda">Hakkımızda</a>
                 <a href="iletisim.html" class="nav-link" data-nav="iletisim">İletişim</a>
@@ -87,6 +92,8 @@
         <div id="mobile-menu" class="md:hidden hidden border-t border-white/10 bg-ink px-6 py-5">
             <nav class="flex flex-col gap-4 font-medium" aria-label="Mobil menü">
                 <a href="index.html" class="nav-link" data-nav="index">Ana Sayfa</a>
+                <a href="#kartelalar" class="nav-link">Kartelalar</a>
+                <a href="#toptan" class="nav-link">Toptan</a>
                 <a href="kumaslar.html" class="nav-link" data-nav="kumaslar">Kumaşlar</a>
                 <a href="hakkimizda.html" class="nav-link" data-nav="hakkimizda">Hakkımızda</a>
                 <a href="iletisim.html" class="nav-link" data-nav="iletisim">İletişim</a>
@@ -99,110 +106,114 @@
     </header>
 
     <main>
-        <!-- HERO: masaüstünde görsel sağ kenara kadar taşar; mobilde metnin altına iner -->
-        <section class="bg-ink text-cream" aria-labelledby="hero-baslik">
-            <div class="grid lg:grid-cols-2">
-                <div class="px-4 sm:px-8 py-14 lg:py-24 lg:pr-12 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] flex flex-col justify-center">
-                    <h1 id="hero-baslik">
-                        <span class="block text-xs font-semibold uppercase tracking-[0.25em] text-bronze-light mb-5">Bursa'da döşemelik kumaş</span>
-                        <span class="block font-display text-[2.6rem] leading-[1.08] sm:text-5xl lg:text-6xl font-medium">Dokusunu görün, rengini seçin.</span>
-                    </h1>
-                    <p class="mt-6 text-base lg:text-lg text-cream/80 max-w-lg leading-relaxed">
-                        Yaşam alanlarına karakter katan, zamansız dokular. Özenle seçilmiş döşemelik kumaş
-                        koleksiyonlarını keşfedin; bir metreden tam topa, Türkiye'nin her yerine.
-                    </p>
-                    <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-                        <a href="#vitrin" class="inline-flex items-center gap-2 bg-cream text-ink font-semibold px-7 py-3.5 rounded-full hover:bg-bronze-light transition">
-                            Koleksiyonu keşfet
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                        </a>
-                        <a href="tel:+905327081625" class="inline-flex items-center gap-3 font-medium text-cream hover:text-bronze-light transition">
-                            <span class="w-11 h-11 rounded-full border border-cream/30 flex items-center justify-center" aria-hidden="true">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                            </span>
-                            Hemen arayın
-                        </a>
-                    </div>
-                </div>
-                <!-- DÖNEN KARTELA HALKASI (styles.css → .kartela-halka; main.js → initKartelaHalkasi)
-                     Fareyle üstüne gelince / klavyeyle odaklanınca durur, ekran dışındayken durur,
-                     "hareketi azalt" tercihinde hiç dönmez. Karta tıklamak teklif formunu o kumaşla doldurur. -->
-                <div class="kartela-halka relative min-h-[330px] sm:min-h-[520px] lg:min-h-[700px] overflow-hidden" data-kartela-halka>
-                    <div class="kartela-halka__isik" aria-hidden="true"></div>
-                    <div class="kartela-halka__sahne">
-                        <ul class="kartela-halka__ring" aria-label="Kumaş koleksiyonu kartelaları">
-                            <li style="--i:0"><a href="#teklif" data-teklif-kumas="Babyface" aria-label="Babyface için teklif iste"><img src="assets/images/kartela/babyface.webp" width="480" height="600" decoding="async" fetchpriority="high" alt="Babyface döşemelik kumaş kartelası"><span>Babyface</span></a></li>
-                            <li style="--i:1"><a href="#teklif" data-teklif-kumas="Soho" aria-label="Soho için teklif iste"><img src="assets/images/kartela/soho.webp" width="480" height="600" decoding="async" alt="Soho döşemelik kumaş kartelası"><span>Soho</span></a></li>
-                            <li style="--i:2"><a href="#teklif" data-teklif-kumas="Anka" aria-label="Anka için teklif iste"><img src="assets/images/kartela/anka.webp" width="480" height="600" decoding="async" alt="Anka döşemelik kumaş kartelası"><span>Anka</span></a></li>
-                            <li style="--i:3"><a href="#teklif" data-teklif-kumas="Puffy" aria-label="Puffy için teklif iste"><img src="assets/images/kartela/puffy.webp" width="480" height="600" decoding="async" alt="Puffy döşemelik kumaş kartelası"><span>Puffy</span></a></li>
-                            <li style="--i:4"><a href="#teklif" data-teklif-kumas="Santa" aria-label="Santa için teklif iste"><img src="assets/images/kartela/santa.webp" width="480" height="600" decoding="async" alt="Santa döşemelik kumaş kartelası"><span>Santa</span></a></li>
-                            <li style="--i:5"><a href="#teklif" data-teklif-kumas="Luna" aria-label="Luna için teklif iste"><img src="assets/images/kartela/luna.webp" width="480" height="600" decoding="async" alt="Luna (yönsüz, baklava, kare) döşemelik kumaş kartelası"><span>Luna</span></a></li>
-                            <li style="--i:6"><a href="#teklif" data-teklif-kumas="Coco" aria-label="Coco için teklif iste"><img src="assets/images/kartela/coco.webp" width="480" height="600" decoding="async" alt="Coco döşemelik kumaş kartelası"><span>Coco</span></a></li>
-                            <li style="--i:7"><a href="#teklif" data-teklif-kumas="Zuma" aria-label="Zuma için teklif iste"><img src="assets/images/kartela/zuma.webp" width="480" height="600" decoding="async" alt="Zuma döşemelik kumaş kartelası"><span>Zuma</span></a></li>
-                            <li style="--i:8"><a href="#teklif" data-teklif-kumas="Otto" aria-label="Otto için teklif iste"><img src="assets/images/kartela/otto.webp" width="480" height="600" decoding="async" alt="Otto döşemelik kumaş kartelası"><span>Otto</span></a></li>
-                        </ul>
-                    </div>
-                    <div class="absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-ink via-ink/70 to-transparent hidden lg:block pointer-events-none z-10" aria-hidden="true"></div>
-                </div>
-            </div>
-        </section>
+        <!-- GİRİŞ: arka planda gerçek kumaşlarımızla dalgalanan kumaş
+             (assets/js/kumas-3d.js → dalgaliKumas). WebGL yoksa ya da "hareketi azalt"
+             seçiliyse .zh__yedek'teki durağan kumaş görseli kalır. -->
+        <section class="zh" data-dalgali-kumas aria-labelledby="hero-baslik">
+            <div class="zh__yedek" aria-hidden="true"></div>
+            <canvas class="zh__tuval" aria-hidden="true"></canvas>
+            <div class="zh__golge" aria-hidden="true"></div>
 
-        <!-- KISA BİLGİLER (doğrulanmış rakamlar; koleksiyon sayısı API'den hesaplanır) -->
-        <section class="bg-cream-dark" aria-label="Zen Kumaş kısa bilgiler">
-            <dl class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4">
-                <div class="flex flex-col-reverse items-center text-center px-4 py-7 lg:py-9 border-b lg:border-b-0 border-r border-[#E4DBCE]">
-                    <dt class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft mt-2">Yıl tecrübe</dt>
-                    <dd class="font-display text-3xl lg:text-4xl text-bronze-dark">20+</dd>
-                </div>
-                <div class="flex flex-col-reverse items-center text-center px-4 py-7 lg:py-9 border-b lg:border-b-0 lg:border-r border-[#E4DBCE]">
-                    <dt class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft mt-2">Koleksiyon</dt>
-                    <dd class="font-display text-3xl lg:text-4xl text-bronze-dark" data-koleksiyon-sayisi>9</dd>
-                </div>
-                <div class="flex flex-col-reverse items-center text-center px-4 py-7 lg:py-9 border-r border-[#E4DBCE]">
-                    <dt class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft mt-2">İş gününde teslimat</dt>
-                    <dd class="font-display text-3xl lg:text-4xl text-bronze-dark">2–5</dd>
-                </div>
-                <div class="flex flex-col-reverse items-center text-center px-4 py-7 lg:py-9">
-                    <dt class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft mt-2">İle kargo</dt>
-                    <dd class="font-display text-3xl lg:text-4xl text-bronze-dark">81</dd>
-                </div>
-            </dl>
-        </section>
-
-        <!-- VİTRİN -->
-        <section id="vitrin" class="py-16 lg:py-24 bg-cream scroll-mt-16 lg:scroll-mt-20 overflow-hidden">
-            <div class="max-w-7xl mx-auto px-4 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-dark mb-3">Kumaş vitrini</p>
-                        <h2 class="font-display text-3xl lg:text-5xl font-medium">Kumaş vitrinimiz</h2>
-                        <p class="text-ink-soft mt-4 max-w-xl leading-relaxed">Her kartela gerçek fotoğrafıyla. Beğendiğiniz rengi seçin, top veya kesmece olarak teklif alın.</p>
-                    </div>
-                    <a href="kumaslar.html" class="inline-flex items-center gap-2 text-sm font-semibold text-bronze-dark hover:text-ink transition shrink-0">
-                        Tüm koleksiyon
+            <div class="zh__icerik">
+                <p class="zh__ust">Bursa · Döşemelik kumaş · Toptan ve perakende</p>
+                <h1 id="hero-baslik" class="zh__baslik">Dokusunu görün, <em>rengini seçin.</em></h1>
+                <p class="zh__metin">
+                    Kadife, goblen, kilim, buklet ve damask: <span data-kartela-sayisi>16</span> kartelada
+                    <span data-renk-sayisi>370</span>'ten fazla renk ve desen. Bir metreden tam topa,
+                    Türkiye'nin her yerine gönderiyoruz.
+                </p>
+                <div class="zh__dugmeler">
+                    <a href="#kartelalar" class="zen-btn zen-btn--acik">
+                        Kartelaları inceleyin
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </a>
+                    <a href="https://wa.me/905327081625?text=Merhaba%2C%20d%C3%B6%C5%9Femelik%20kuma%C5%9F%20i%C3%A7in%20fiyat%20ve%20numune%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="zen-btn zen-btn--cam">
+                        Fiyat ve numune için yazın
+                    </a>
                 </div>
-                <!-- DÖNEN VİTRİN KARUSELİ: kartlar panelden YAYINA ALINMIŞ ürünlerden gelir
-                     (main.js → renderVitrin → initVitrinKarusel; stiller styles.css → .zk-*) -->
-                <div class="zk-karusel mt-6" data-vitrin-karusel>
-                    <div id="vitrin-container" data-vitrin-stil="karusel" class="zk-stage"
-                         aria-roledescription="karusel" aria-label="Kumaş koleksiyonları">
-                        <!-- JS doldurur -->
-                    </div>
-                    <div class="zk-controls" data-karusel-kontrol hidden>
-                        <button type="button" class="zk-arrow" data-dir="-1" aria-label="Önceki kumaş">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-                        </button>
-                        <div class="zk-dots"></div>
-                        <button type="button" class="zk-arrow" data-dir="1" aria-label="Sonraki kumaş">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                        </button>
-                    </div>
+                <dl class="zh__rakamlar">
+                    <div><dt>Yıl tecrübe</dt><dd>20+</dd></div>
+                    <div><dt>Kartela</dt><dd data-kartela-sayisi>16</dd></div>
+                    <div><dt>İş gününde teslimat</dt><dd>2–5</dd></div>
+                    <div><dt>İle kargo</dt><dd>81</dd></div>
+                </dl>
+            </div>
+
+            <div class="zh__kumas">
+                <span>Arka plandaki kumaş:</span>
+                <strong data-kumas-etiket>Şal desen goblen</strong>
+                <div class="zh__kumas-dugmeler" role="group" aria-label="Arka plandaki kumaşı değiştir">
+                    <button type="button" class="ornek-sal" data-kumas-sec="0" aria-pressed="true" aria-label="Şal desen goblen"></button>
+                    <button type="button" class="ornek-kilim" data-kumas-sec="1" aria-pressed="false" aria-label="Kilim desen"></button>
+                    <button type="button" class="ornek-damask" data-kumas-sec="2" aria-pressed="false" aria-label="Topkapı damask"></button>
+                    <button type="button" class="ornek-kadife" data-kumas-sec="3" aria-pressed="false" aria-label="Panama kadife"></button>
+                    <button type="button" class="ornek-cicekli" data-kumas-sec="4" aria-pressed="false" aria-label="Çiçekli goblen"></button>
                 </div>
             </div>
         </section>
 
+        <!-- KAYAN KARTELA İSİMLERİ (süs; ekran okuyucudan gizli) -->
+        <div class="zm" aria-hidden="true">
+            <div class="zm__iz">
+                <span>PANAMA</span><span>VELINA</span><span>YODA</span><span>BABYFACE</span><span>ROYAL</span><span>ANKA</span><span>JOLIE</span><span>CALVE</span><span>TOPKAPI</span><span>ÇIRAĞAN</span><span>ASYA</span><span>ŞAL DESEN</span><span>TİBET</span><span>BEYLERBEYİ</span><span>PUFY</span><span>ÇİÇEKLİ GOBLEN</span><span>KİLİM</span><span>BAKLAVA</span>
+                <span>PANAMA</span><span>VELINA</span><span>YODA</span><span>BABYFACE</span><span>ROYAL</span><span>ANKA</span><span>JOLIE</span><span>CALVE</span><span>TOPKAPI</span><span>ÇIRAĞAN</span><span>ASYA</span><span>ŞAL DESEN</span><span>TİBET</span><span>BEYLERBEYİ</span><span>PUFY</span><span>ÇİÇEKLİ GOBLEN</span><span>KİLİM</span><span>BAKLAVA</span>
+            </div>
+        </div>
+
+        <!-- KARTELALAR (assets/js/kartela-data.js + kartela-katalog.js) -->
+        <section id="kartelalar" class="zk2-bolum py-16 lg:py-24 scroll-mt-16 lg:scroll-mt-20" aria-labelledby="kartela-baslik">
+            <div class="relative max-w-7xl mx-auto px-4 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-dark mb-3">Kartelalarımız</p>
+                        <h2 id="kartela-baslik" class="font-display text-3xl lg:text-5xl font-medium leading-tight">
+                            <span data-kartela-sayisi>16</span> kartela, <span data-renk-sayisi>370</span>'ten fazla renk
+                        </h2>
+                        <p class="text-ink-soft mt-4 max-w-xl leading-relaxed">Her kartela kendi çekimimiz. Kartelaya dokunun, videosunu izleyin; beğendiğiniz rengin kodunu yazın, fiyatı ve numuneyi size iletelim.</p>
+                    </div>
+                </div>
+                <div class="zk2-filtreler mt-7" data-kartela-filtre role="group" aria-label="Kartelaları türe göre süz"></div>
+                <div class="zk2-grid mt-6" data-kartela-katalog>
+                    <!-- kartela-katalog.js doldurur -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TOPTAN: KAYDIRDIKÇA AÇILAN 3B KUMAŞ TOPU (assets/js/kumas-3d.js → topAcilimi) -->
+        <section id="toptan" class="zt" data-top-kap aria-labelledby="toptan-baslik">
+            <div class="zt__yapiskan">
+                <div class="zt__sahne" data-top-acilimi>
+                    <canvas aria-hidden="true"></canvas>
+                    <div class="zt__yedek" aria-hidden="true"></div>
+                </div>
+                <div class="zt__metin">
+                    <div class="zt__kutu">
+                        <p class="zh__ust">Toptan kumaş</p>
+                        <h2 id="toptan-baslik">Top top kumaş, <em class="text-bronze-light">sizin için açılıyor.</em></h2>
+                        <p>Toptan alımlarda kumaşı top halinde, perakendede ölçünüze göre keserek gönderiyoruz. Aşağı kaydırın, topu açın; altta kumaşı değiştirin.</p>
+                    </div>
+                    <div class="zt__alt">
+                        <div>
+                            <p class="zt__ipucu mb-3">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                                Kaydırdıkça top açılır
+                            </p>
+                            <div class="zt__ilerleme mb-4" aria-hidden="true"><i data-top-ilerleme></i></div>
+                            <div class="zt__kumaslar" role="group" aria-label="Toptaki kumaşı seçin">
+                                <button type="button" data-top-kumas="0" aria-pressed="true"><span class="zt__ornek ornek-sal"></span>Şal desen</button>
+                                <button type="button" data-top-kumas="1" aria-pressed="false"><span class="zt__ornek ornek-kilim"></span>Kilim</button>
+                                <button type="button" data-top-kumas="2" aria-pressed="false"><span class="zt__ornek ornek-damask"></span>Damask</button>
+                                <button type="button" data-top-kumas="3" aria-pressed="false"><span class="zt__ornek ornek-kadife"></span>Kadife</button>
+                                <button type="button" data-top-kumas="4" aria-pressed="false"><span class="zt__ornek ornek-cicekli"></span>Çiçekli goblen</button>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/905327081625?text=Merhaba%2C%20toptan%20(top%20halinde)%20kuma%C5%9F%20i%C3%A7in%20fiyat%20almak%20istiyorum." target="_blank" rel="noopener" class="zen-btn zen-btn--wa self-start lg:self-auto">
+                            Toptan fiyat için WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
         <!-- NEDEN ZEN KUMAŞ -->
         <section class="py-16 lg:py-24 bg-cream-dark" aria-labelledby="neden-baslik">
             <div class="max-w-6xl mx-auto px-4 lg:px-8">
@@ -346,7 +357,7 @@
         <div class="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <div>
                 <a href="index.html" class="flex items-center gap-3 mb-5">
-                    <span class="w-10 h-10 rounded-full bg-cream text-ink flex items-center justify-center font-display text-xl font-bold">Z</span>
+                    <img src="assets/images/zen-logo-128.webp" width="48" height="48" alt="" class="zen-logo-img">
                     <span class="font-display text-xl font-bold text-cream">ZEN <span class="text-bronze-light">KUMAŞ</span></span>
                 </a>
                 <p class="text-sm leading-relaxed">Döşemelik kumaşta kalite ve güven. Top ve kesmece seçenekleriyle, kartelasından beğendiğiniz kumaş ayağınıza gelsin.</p>
@@ -426,6 +437,9 @@
     <script src="assets/js/config.js"></script>
     <!-- Custom JS -->
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/kartela-data.js"></script>
+    <script src="assets/js/kartela-katalog.js"></script>
+    <script type="module" src="assets/js/kumas-3d.js"></script>
 
     <!-- LIGHTBOX / FOTOĞRAF BÜYÜTME -->
     <div id="fabric-lightbox" aria-label="Kumaş fotoğrafı büyütme" aria-modal="true" role="dialog">

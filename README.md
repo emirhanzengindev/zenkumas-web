@@ -90,3 +90,9 @@ Deploy to any static hosting service (Netlify, Vercel, GitHub Pages, etc.)
 3. Commit your changes
 4. Push to the branch
 5. Create a pull request
+## Yeni tasarım (Aralık 2026)
+- **Giriş:** arka planda gerçek kumaş dokularımızla dalgalanan kumaş (`assets/js/kumas-3d.js`, three.js). Dokular `assets/textures/` altında, kendi kartela videolarımızdan alınmış karelerdir.
+- **Kartelalar:** 16 kartela ürün olarak listelenir; veri `assets/js/kartela-data.js`, çizim `assets/js/kartela-katalog.js`. Görseller `assets/kartela/img/`, videolar `assets/kartela/video/` (yalnızca kartela penceresi açılınca yüklenir).
+- **Toptan:** kaydırdıkça açılan 3B kumaş topu (`kumas-3d.js → topAcilimi`).
+- three.js `assets/vendor/` altına konmuştur (MIT, bkz. `three-LICENSE.txt`); sayfa çizildikten sonra boşta yüklenir. WebGL yoksa ya da "hareketi azalt" seçiliyse durağan görseller gösterilir.
+- Yeni stiller: `assets/css/yeni-tasarim.css`.

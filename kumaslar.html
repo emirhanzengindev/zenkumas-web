@@ -26,6 +26,7 @@
     <script src="assets/js/theme.js"></script>
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/yeni-tasarim.css" />
 </head>
 <body class="bg-cream text-ink">
 
@@ -78,7 +79,24 @@
         <div class="relative max-w-7xl mx-auto px-4 lg:px-8 text-center">
             <p class="text-xs font-semibold uppercase tracking-[0.3em] text-bronze-light mb-3">Koleksiyonumuz</p>
             <h1 class="font-display text-3xl lg:text-5xl font-bold text-cream text-shadow-hero">Kumaş Koleksiyonu</h1>
-            <p class="text-cream/80 mt-4 max-w-2xl mx-auto text-sm lg:text-base">Dokuz farklı döşemelik kumaş serimiz, gerçek kartela fotoğraflarıyla karşınızda. Soldaki menüden türüne göre filtreleyebilirsiniz.</p>
+            <p class="text-cream/80 mt-4 max-w-2xl mx-auto text-sm lg:text-base">Kendi çektiğimiz kartelalarımız, kodları ve videolarıyla. Beğendiğiniz rengin kodunu yazın; fiyatı ve numuneyi size iletelim.</p>
+        </div>
+    </section>
+
+    <!-- KARTELALAR (assets/js/kartela-data.js + kartela-katalog.js) -->
+    <section id="kartelalar" class="zk2-bolum py-12 lg:py-16" aria-labelledby="kartela-baslik">
+        <div class="relative max-w-7xl mx-auto px-4 lg:px-8">
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-dark mb-3">Kartelalarımız</p>
+            <h2 id="kartela-baslik" class="font-display text-3xl lg:text-4xl font-medium"><span data-kartela-sayisi>16</span> kartela, <span data-renk-sayisi>370</span>'ten fazla renk</h2>
+            <div class="zk2-filtreler mt-6" data-kartela-filtre role="group" aria-label="Kartelaları türe göre süz"></div>
+            <div class="zk2-grid mt-6" data-kartela-katalog></div>
+        </div>
+    </section>
+
+    <!-- MAĞAZA KOLEKSİYONLARI (panelden yönetilen ürünler) -->
+    <section class="pt-4 pb-2 lg:pt-8">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8">
+            <h2 class="font-display text-2xl lg:text-3xl font-medium">Mağaza koleksiyonları</h2>
         </div>
     </section>
 
@@ -219,6 +237,8 @@
     <script src="assets/js/config.js"></script>
     <!-- Custom JS (tüm mantık tek merkezde) -->
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/kartela-data.js"></script>
+    <script src="assets/js/kartela-katalog.js"></script>
 
     <!-- LIGHTBOX / FOTOĞRAF BÜYÜTME -->
     <div id="fabric-lightbox" aria-label="Kumaş fotoğrafı büyütme" aria-modal="true" role="dialog">
