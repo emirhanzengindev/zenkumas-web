@@ -90,3 +90,27 @@ Deploy to any static hosting service (Netlify, Vercel, GitHub Pages, etc.)
 3. Commit your changes
 4. Push to the branch
 5. Create a pull request
+## Yeni tasarım (Aralık 2026)
+- **Giriş:** arka planda gerçek kumaş dokularımızla dalgalanan kumaş (`assets/js/kumas-3d.js`, three.js). Dokular `assets/textures/` altında, kendi kartela videolarımızdan alınmış karelerdir.
+- **Kartelalar:** 16 kartela ürün olarak listelenir; veri `assets/js/kartela-data.js`, çizim `assets/js/kartela-katalog.js`. Görseller `assets/kartela/img/`, videolar `assets/kartela/video/` (yalnızca kartela penceresi açılınca yüklenir).
+- **Toptan:** kaydırdıkça açılan 3B kumaş topu (`kumas-3d.js → topAcilimi`).
+- three.js `assets/vendor/` altına konmuştur (MIT, bkz. `three-LICENSE.txt`); sayfa çizildikten sonra boşta yüklenir. WebGL yoksa ya da "hareketi azalt" seçiliyse durağan görseller gösterilir.
+- Yeni stiller: `assets/css/yeni-tasarim.css`.
+- **Tailwind:** Herkese açık sayfalar artık tarayıcıda çalışan Tailwind CDN yerine sabit derlenmiş `assets/css/tailwind.css` kullanıyor (yönetim paneli CDN ile kalıyor). HTML ya da JS'te Tailwind sınıfı ekleyip değiştirdikten sonra yeniden derleyin:
+  `npx tailwindcss@3 -c scripts/tailwind.config.js -i scripts/tailwind.in.css -o assets/css/tailwind.css --minify`
+- Kartela sayfaları: `node scripts/kartela-sayfalari.mjs`
+
+## Koltukta deneyin (3B)
+
+Ana sayfadaki "Koltukta deneyin" bölümü (`assets/js/koltuk-3d.js`) kumaşlarımızı üç
+3B koltukta gösterir. Bölüm ekrana yaklaşınca yüklenir; o zamana kadar
+`assets/koltuk/poster.webp` görünür. WebGL yoksa görsel ve kumaş seçimi kalır.
+
+- Modeller: `assets/koltuk/model/` (kaynak ve lisans: `LISANS.md`). Kumaş giydirilen
+  parçaların malzeme adı `KUMAS:` ile başlar.
+- Dokular: `assets/koltuk/doku/`. Desenli kumaşlar dikişsiz tekrar edecek şekilde
+  hazırlandı; kadife renkleri tek bir ince doku üzerine renk verilerek çiziliyor.
+- Yeni kumaş eklemek: `KUMASLAR` listesine bir satır ekleyin. `boy`, dokunun bir
+  tekrarının gerçek ölçüsüdür (metre); koltuktaki desen büyüklüğü buna göre ayarlanır.
+- three.js eklentileri (GLTFLoader, OrbitControls, RoomEnvironment, MeshoptDecoder)
+  r171 sürümünden tek dosyada: `assets/vendor/three-ekler.min.js`.

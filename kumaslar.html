@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kumaşlar | Zen Kumaş</title>
-    <meta name="description" content="Zen Kumaş kumaş koleksiyonunu keşfedin. Soho, Babyface, Yönsüz Luna, Coco, Otto, Anka, Puffy, Zuma ve Santa döşemelik kumaşlar.">
+    <title>Döşemelik Kumaş Kartelaları | Zen Kumaş Bursa</title>
+    <meta name="description" content="Zen Kumaş kartelaları: PANAMA, VELINA, BABYFACE, ANKA, PUFY, TOPKAPI, kilim ve goblen dahil 16 kartelada döşemelik kumaş. Kodla arayın, numune isteyin.">
     <link rel="icon" href="favicon.ico" />
     <link rel="canonical" href="https://www.zentekstil.tr/kumaslar.html" />
     <meta property="og:type" content="website" />
@@ -22,10 +22,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap&subset=latin,latin-ext" rel="stylesheet" />
 
     <!-- Tailwind -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="assets/js/theme.js"></script>
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/yeni-tasarim.css" />
+    <!-- Tailwind sabit derleme: eskiden tarayıcıda çalışan CDN gibi en sonda yüklenir -->
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
 </head>
 <body class="bg-cream text-ink">
 
@@ -33,7 +34,7 @@
     <header id="site-header" class="nav-dark sticky top-0 z-50 bg-ink text-cream border-b border-white/10">
         <div class="max-w-7xl mx-auto flex items-center justify-between px-4 lg:px-8 h-16 lg:h-20">
             <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Zen Kumaş ana sayfa">
-                <span class="w-10 h-10 rounded-full bg-cream text-ink flex items-center justify-center font-display text-xl font-bold">Z</span>
+                <img src="assets/images/zen-logo-128.webp" width="40" height="40" alt="" class="w-10 h-10 rounded-full bg-cream object-contain">
                 <span class="font-display text-xl lg:text-2xl font-bold tracking-wide">ZEN <span class="text-bronze-light">KUMAŞ</span></span>
             </a>
 
@@ -78,7 +79,32 @@
         <div class="relative max-w-7xl mx-auto px-4 lg:px-8 text-center">
             <p class="text-xs font-semibold uppercase tracking-[0.3em] text-bronze-light mb-3">Koleksiyonumuz</p>
             <h1 class="font-display text-3xl lg:text-5xl font-bold text-cream text-shadow-hero">Kumaş Koleksiyonu</h1>
-            <p class="text-cream/80 mt-4 max-w-2xl mx-auto text-sm lg:text-base">Dokuz farklı döşemelik kumaş serimiz, gerçek kartela fotoğraflarıyla karşınızda. Soldaki menüden türüne göre filtreleyebilirsiniz.</p>
+            <p class="text-cream/80 mt-4 max-w-2xl mx-auto text-sm lg:text-base">Kendi çektiğimiz kartelalarımız, kodları ve videolarıyla. Beğendiğiniz rengin kodunu yazın; fiyatı ve numuneyi size iletelim.</p>
+        </div>
+    </section>
+
+    <!-- KARTELALAR (assets/js/kartela-data.js + kartela-katalog.js) -->
+    <section id="kartelalar" class="zk2-bolum py-12 lg:py-16" aria-labelledby="kartela-baslik">
+        <div class="relative max-w-7xl mx-auto px-4 lg:px-8">
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-dark mb-3">Kartelalarımız</p>
+            <h2 id="kartela-baslik" class="font-display text-3xl lg:text-4xl font-medium"><span data-kartela-sayisi>16</span> kartela, <span data-renk-sayisi>370</span>'ten fazla renk</h2>
+            <div class="zk2-ara" data-kartela-ara>
+                <label for="kartela-ara" class="sr-only">Kod ya da kumaş adıyla ara</label>
+                <svg class="zk2-ara__ikon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="kartela-ara" type="search" autocomplete="off" enterkeyhint="search" placeholder="Kod ya da kumaş adı yazın: PUFY 0010, kadife, kapitone…">
+                <button type="button" class="zk2-ara__temizle" data-ara-temizle aria-label="Aramayı temizle">✕</button>
+                <ul class="zk2-ara__sonuc" data-ara-sonuc hidden aria-live="polite"></ul>
+            </div>
+            <div class="zk2-filtreler mt-4" data-kartela-filtre role="group" aria-label="Kartelaları türe göre süz"></div>
+            <div class="zk2-grid mt-6" data-kartela-katalog></div>
+            <p class="zk2-bos" data-kartela-bos hidden>Bu aramaya uyan kartela bulamadık. Kodu WhatsApp'tan yazın, bakıp size dönelim.</p>
+        </div>
+    </section>
+
+    <!-- MAĞAZA KOLEKSİYONLARI (panelden yönetilen ürünler) -->
+    <section class="pt-4 pb-2 lg:pt-8">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8">
+            <h2 class="font-display text-2xl lg:text-3xl font-medium">Mağaza koleksiyonları</h2>
         </div>
     </section>
 
@@ -138,7 +164,7 @@
         <div class="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <div>
                 <a href="index.html" class="flex items-center gap-3 mb-5">
-                    <span class="w-10 h-10 rounded-full bg-cream text-ink flex items-center justify-center font-display text-xl font-bold">Z</span>
+                    <img src="assets/images/zen-logo-128.webp" width="40" height="40" alt="" class="w-10 h-10 rounded-full bg-cream object-contain">
                     <span class="font-display text-xl font-bold text-cream">ZEN <span class="text-bronze-light">KUMAŞ</span></span>
                 </a>
                 <p class="text-sm leading-relaxed">Döşemelik kumaşta kalite ve güven. Top ve kesmece seçenekleriyle, kartelasından beğendiğiniz kumaş ayağınıza gelsin.</p>
@@ -219,6 +245,9 @@
     <script src="assets/js/config.js"></script>
     <!-- Custom JS (tüm mantık tek merkezde) -->
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/kartela-data.js"></script>
+    <script src="assets/js/numune-sepeti.js"></script>
+    <script src="assets/js/kartela-katalog.js"></script>
 
     <!-- LIGHTBOX / FOTOĞRAF BÜYÜTME -->
     <div id="fabric-lightbox" aria-label="Kumaş fotoğrafı büyütme" aria-modal="true" role="dialog">
