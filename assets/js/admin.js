@@ -1,5 +1,5 @@
 // ============================================================
-// Zen Kumaş - Yönetim Paneli Çekirdeği (Aşama 2)
+// Zen Tekstil - Yönetim Paneli Çekirdeği (Aşama 2)
 // Oturum yönetimi, korumalı fetch, layout ve bildirimler.
 //
 // GÜVENLİK KURALLARI:
@@ -312,7 +312,7 @@
             <aside id="admin-sidebar" class="admin-sidebar">
                 <div class="flex items-center gap-3 px-5 h-16 border-b border-white/10">
                     <span class="w-9 h-9 rounded-full bg-cream text-ink flex items-center justify-center font-display text-lg font-bold">Z</span>
-                    <span class="font-display text-lg font-bold text-cream">ZEN <span class="text-bronze-light">KUMAŞ</span></span>
+                    <span class="font-display text-lg font-bold text-cream">ZEN <span class="text-bronze-light">TEKSTİL</span></span>
                 </div>
                 <nav class="flex-1 py-4 space-y-1 overflow-y-auto">${links}</nav>
                 <div class="px-5 py-4 border-t border-white/10">

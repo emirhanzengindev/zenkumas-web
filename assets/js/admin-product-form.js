@@ -1,5 +1,5 @@
 // ============================================================
-// Zen Kumaş - Ürün Ekle / Düzenle (Aşama 3)
+// Zen Tekstil - Ürün Ekle / Düzenle (Aşama 3)
 // Yalnızca admin/urun-duzenle.html üzerinde çalışır.
 // Oluşturma: POST /api/admin/kumaslar  (yeni ürün daima yayinda:false → taslak)
 // Düzenleme: GET /api/admin/kumaslar/:id, PUT /api/admin/kumaslar/:id (yalnız DEĞİŞEN alanlar)

@@ -1,4 +1,4 @@
-// Zen Kumaş - Tailwind CDN configuration (must be loaded right after tailwindcss script)
+// Zen Tekstil - Tailwind CDN configuration (must be loaded right after tailwindcss script)
 tailwind.config = {
     theme: {
         extend: {

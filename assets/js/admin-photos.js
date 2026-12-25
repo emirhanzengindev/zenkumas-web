@@ -1,5 +1,5 @@
 // ============================================================
-// Zen Kumaş - Çoklu Fotoğraf Yönetimi (Aşama 4)
+// Zen Tekstil - Çoklu Fotoğraf Yönetimi (Aşama 4)
 // Yalnızca admin/urun-duzenle.html (düzenleme modu) üzerinde çalışır.
 //
 // Backend sözleşmesi (değiştirilmez, olduğu gibi kullanılır):

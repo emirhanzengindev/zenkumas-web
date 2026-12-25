@@ -1,5 +1,5 @@
 // ============================================================
-// Zen Kumaş - Merkezi API Yapılandırması
+// Zen Tekstil - Merkezi API Yapılandırması
 // API temel adresi TEK kaynak: bu dosya.
 // - Üretim (canlı): https://zenkumas-api.onrender.com
 // - Yerel geliştirme: tarayıcı konsolundan geçici override:

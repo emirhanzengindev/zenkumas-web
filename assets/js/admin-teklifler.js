@@ -1,5 +1,5 @@
 // ============================================================
-// Zen Kumaş - Teklif Talepleri (admin/teklifler.html)
+// Zen Tekstil - Teklif Talepleri (admin/teklifler.html)
 // Uçlar: GET /api/admin/teklifler?durum=&limit=&offset=
 //        PATCH /api/admin/teklifler/:id { durum }
 // Müşteri girdisi (ad, mesaj vb.) HER ZAMAN zenEscapeHtml ile basılır.
