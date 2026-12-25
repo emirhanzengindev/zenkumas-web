@@ -19,6 +19,15 @@ export const DOKULAR = [
     { ad: 'cicekli', etiket: 'Çiçekli goblen' },
 ];
 
+// Giriş bölümündeki kumaşlar: orijinal çekimlerin en net karelerinden (hd: en büyük sürüm)
+export const HERO_DOKULAR = [
+    { ad: 'sal', etiket: 'Şal desen goblen', hd: 1024 },
+    { ad: 'kilim', etiket: 'Kilim desen', hd: 1024 },
+    { ad: 'damask', etiket: 'Damask', hd: 2048 },
+    { ad: 'cicekli', etiket: 'Çiçekli goblen', hd: 1024 },
+    { ad: 'salkrem', etiket: 'Krem şal desen', hd: 1024 },
+];
+
 function webglVar() {
     try {
         const c = document.createElement('canvas');
@@ -40,12 +49,12 @@ function gorunurlukIzle(el, cb) {
     document.addEventListener('visibilitychange', guncelle);
 }
 
-function dokuYukle(THREE, yukleyici, ad) {
+function dokuYukle(THREE, yukleyici, dosya, aniz = 4) {
     return new Promise((coz) => {
-        yukleyici.load(`assets/textures/${ad}-${DOKU_BOYU}.webp`, (t) => {
+        yukleyici.load(`assets/textures/${dosya}.webp`, (t) => {
             t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
             t.colorSpace = THREE.NoColorSpace;
-            t.anisotropy = 4;
+            t.anisotropy = aniz;
             t.generateMipmaps = true;
             t.minFilter = THREE.LinearMipmapLinearFilter;
             coz(t);
@@ -56,61 +65,74 @@ function dokuYukle(THREE, yukleyici, ad) {
 // ------------------------------------------------------------
 // 1) DALGALI KUMAŞ (giriş bölümü)
 // ------------------------------------------------------------
-const DALGA_VS = /* glsl */`
+// Dalga yüksekliği: köşe ve parça gölgelendiricisinde aynı işlev (ışık her pikselde hesaplanır)
+const DALGA_ORTAK = /* glsl */`
 uniform float uZaman;
 uniform vec2 uFare;
 uniform float uFareGuc;
-varying vec2 vUv;
-varying vec3 vNormal;
-varying float vYuk;
-
 float dalga(vec2 p, float t) {
-    float z = 0.52 * sin(p.x * 0.8 + t * 0.5) * cos(p.y * 0.55 + t * 0.33);
-    z += 0.30 * sin(p.x * 1.45 - p.y * 0.85 + t * 0.8);
-    z += 0.06 * sin(p.x * 3.6 + p.y * 2.8 + t * 1.4);
+    float z = 0.62 * sin(p.x * 0.55 + t * 0.38 + sin(p.y * 0.3 + t * 0.2)) * cos(p.y * 0.45 + t * 0.27);
+    z += 0.22 * sin(p.x * 1.2 - p.y * 0.7 + t * 0.6);
+    z += 0.05 * sin(p.x * 3.1 + p.y * 2.3 + t * 1.1);
     float d = distance(p, uFare);
-    z += uFareGuc * 0.28 * exp(-d * d * 0.6) * sin(d * 3.2 - t * 3.0);
+    z += uFareGuc * 0.22 * exp(-d * d * 0.5) * sin(d * 2.6 - t * 2.4);
     return z;
-}
+}`;
+
+const DALGA_VS = /* glsl */`
+${DALGA_ORTAK}
+varying vec2 vUv;
+varying vec2 vP;
 void main() {
     vUv = uv;
+    vP = position.xy;
     vec3 p = position;
-    float e = 0.04;
-    float z = dalga(p.xy, uZaman);
-    float zx = dalga(p.xy + vec2(e, 0.0), uZaman);
-    float zy = dalga(p.xy + vec2(0.0, e), uZaman);
-    vNormal = normalize(vec3(-(zx - z) / e, -(zy - z) / e, 1.0));
-    vYuk = z;
-    p.z += z;
+    p.z += dalga(p.xy, uZaman);
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
 }`;
 
 const DALGA_FS = /* glsl */`
+${DALGA_ORTAK}
 uniform sampler2D uDokuA;
 uniform sampler2D uDokuB;
+uniform sampler2D uNormA;
+uniform sampler2D uNormB;
 uniform float uGecis;
 uniform vec2 uTekrar;
+uniform float uDoku;   // normal haritası gücü
 varying vec2 vUv;
-varying vec3 vNormal;
-varying float vYuk;
+varying vec2 vP;
 
 float gurultu(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main() {
-    vec2 uv = vUv * uTekrar;
-    vec3 a = texture2D(uDokuA, uv).rgb;
-    vec3 b = texture2D(uDokuB, uv).rgb;
-    // Kumaş "kayarak" değişir: köşegen bir silme, kenarı yumuşak
+    // Desen ekranın ortasına ortalanır: aynalama dikişi kenarlarda kalır
+    vec2 uv = (vUv - 0.5) * uTekrar + 0.5;
     float cizgi = vUv.x * 0.7 + (1.0 - vUv.y) * 0.3 + (gurultu(floor(vUv * 60.0)) - 0.5) * 0.04;
     float m = smoothstep(uGecis * 1.25 - 0.2, uGecis * 1.25, cizgi);
-    vec3 renk = mix(b, a, m);
+    vec3 renk = mix(texture2D(uDokuB, uv).rgb, texture2D(uDokuA, uv).rgb, m);
+    vec3 nh = mix(texture2D(uNormB, uv).xyz, texture2D(uNormA, uv).xyz, m) * 2.0 - 1.0;
 
-    vec3 n = normalize(vNormal);
-    vec3 L = normalize(vec3(-0.62, 0.62, 0.48));
-    float dif = 0.3 + 0.95 * max(dot(n, L), 0.0);
-    float parlak = pow(max(dot(reflect(-L, n), vec3(0.0, 0.0, 1.0)), 0.0), 14.0) * 0.22; // sırtlarda ışık
-    float parilti = pow(1.0 - max(n.z, 0.0), 2.0) * 0.5;               // kadife benzeri kenar parlaması
-    float gol = smoothstep(-0.8, 0.45, vYuk);                           // çukurlarda gölge
-    renk = renk * dif * mix(0.5, 1.08, gol) + (parlak + parilti * 0.3) * vec3(1.0, 0.94, 0.84);
+    // Kıvrım normali ve eğriliği her pikselde
+    float e = 0.035, t = uZaman;
+    float z = dalga(vP, t);
+    float zx1 = dalga(vP + vec2(e, 0.0), t), zx0 = dalga(vP - vec2(e, 0.0), t);
+    float zy1 = dalga(vP + vec2(0.0, e), t), zy0 = dalga(vP - vec2(0.0, e), t);
+    vec3 n = normalize(vec3(-(zx1 - zx0) / (2.0 * e), -(zy1 - zy0) / (2.0 * e), 1.0));
+    float egri = (zx1 + zx0 + zy1 + zy0 - 4.0 * z) / (e * e);   // >0: çukur
+    // Dokunun kendi kabartması (dokuma ipliği)
+    vec3 T = normalize(vec3(1.0, 0.0, (zx1 - zx0) / (2.0 * e)));
+    vec3 B = normalize(cross(n, T));
+    n = normalize(n + (nh.x * T + nh.y * B) * uDoku);
+
+    vec3 L = normalize(vec3(-0.55, 0.6, 0.58));
+    vec3 V = vec3(0.0, 0.0, 1.0);
+    float ndl = dot(n, L);
+    float dif = 0.5 + 0.68 * max(ndl * 0.85 + 0.15, 0.0);                 // yumuşak sarmalı ışık
+    float ao = clamp(1.0 - max(egri, 0.0) * 0.2, 0.58, 1.0);           // kıvrım içi yumuşak gölge
+    ao *= mix(0.78, 1.04, smoothstep(-0.75, 0.45, z));
+    float parlak = pow(max(dot(reflect(-L, n), V), 0.0), 22.0) * 0.12;   // sırtlarda hafif ışıltı
+    float kenar = pow(1.0 - max(dot(n, V), 0.0), 3.0) * 0.18;           // kumaş tüyü parlaması
+    renk = renk * dif * ao + (parlak + kenar) * vec3(1.0, 0.95, 0.86);
     gl_FragColor = vec4(renk, 1.0);
 }`;
 
@@ -126,10 +148,22 @@ async function dalgaliKumas(THREE, el) {
     kamera.position.set(0, 0, 9);
 
     const yukleyici = new THREE.TextureLoader();
-    const dokular = await Promise.all(DOKULAR.map((d) => dokuYukle(THREE, yukleyici, d.ad)));
-    if (!dokular[0]) return;
+    const aniz = cizici.capabilities.getMaxAnisotropy();
+    // Doku boyu: geniş ve yoğun ekranda en büyük sürüm, zayıf cihazda küçüğü
+    const zayif = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+    const genis = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2) > 1600;
+    const boyu = (d) => (zayif ? 512 : genis ? d.hd : 1024);
+    const yukle = (d) => Promise.all([
+        dokuYukle(THREE, yukleyici, `${d.ad}-${boyu(d)}`, aniz),
+        dokuYukle(THREE, yukleyici, `${d.ad}-n`, aniz),
+    ]);
+    // İlk kumaş gelince çizime başla, diğerleri arkadan yüklensin
+    const dokular = new Array(HERO_DOKULAR.length).fill(null);
+    dokular[0] = await yukle(HERO_DOKULAR[0]);
+    if (!dokular[0][0]) return;
+    HERO_DOKULAR.slice(1).forEach((d, i) => yukle(d).then((x) => { if (x[0]) dokular[i + 1] = x; }));
 
-    const seg = MOBIL ? [70, 50] : [140, 90];
+    const seg = MOBIL ? [90, 60] : [160, 100];
     const geo = new THREE.PlaneGeometry(16, 10, seg[0], seg[1]);
     const mat = new THREE.ShaderMaterial({
         vertexShader: DALGA_VS,
@@ -138,10 +172,13 @@ async function dalgaliKumas(THREE, el) {
             uZaman: { value: 0 },
             uFare: { value: new THREE.Vector2(99, 99) },
             uFareGuc: { value: 0 },
-            uDokuA: { value: dokular[0] },
-            uDokuB: { value: dokular[1] || dokular[0] },
+            uDokuA: { value: dokular[0][0] },
+            uDokuB: { value: dokular[0][0] },
+            uNormA: { value: dokular[0][1] },
+            uNormB: { value: dokular[0][1] },
+            uDoku: { value: 0.32 },
             uGecis: { value: 0 },
-            uTekrar: { value: new THREE.Vector2(1.6, 1.0) },
+            uTekrar: { value: new THREE.Vector2(2.2, 1.375) },
         },
     });
     const kumas = new THREE.Mesh(geo, mat);
@@ -157,8 +194,8 @@ async function dalgaliKumas(THREE, el) {
         kamera.position.z = kamera.aspect < 1 ? 7.2 : 9 / Math.min(kamera.aspect / 1.6, 1.25);
         kamera.updateProjectionMatrix();
         // Desen kareleri kare kalsın (düzlem 16×10): x/y tekrar oranı 1.6
-        if (kamera.aspect < 1) mat.uniforms.uTekrar.value.set(5.2, 3.25);
-        else mat.uniforms.uTekrar.value.set(3.6, 2.25);
+        if (kamera.aspect < 1) mat.uniforms.uTekrar.value.set(3.2, 2.0);
+        else mat.uniforms.uTekrar.value.set(2.2, 1.375);
     }
     boyutla();
     new ResizeObserver(boyutla).observe(el);
@@ -182,13 +219,14 @@ async function dalgaliKumas(THREE, el) {
     let simdiki = 0, gecisBas = -1, sonraki = 1, sonDegisim = 0;
     const SURE = 1.6, ARA = 7;
     function etiketle(i) {
-        if (etiket) etiket.textContent = DOKULAR[i].etiket;
+        if (etiket) etiket.textContent = HERO_DOKULAR[i].etiket;
         dugmeler.forEach((d, j) => d.setAttribute('aria-pressed', String(j === i)));
     }
     function gec(i, t) {
-        if (i === simdiki || gecisBas >= 0 || !dokular[i]) return;
+        if (i === simdiki || gecisBas >= 0 || !dokular[i] || !dokular[i][0]) return;
         sonraki = i;
-        mat.uniforms.uDokuB.value = dokular[i];
+        mat.uniforms.uDokuB.value = dokular[i][0];
+        mat.uniforms.uNormB.value = dokular[i][1] || dokular[i][0];
         gecisBas = t;
         etiketle(i);
     }
@@ -208,11 +246,13 @@ async function dalgaliKumas(THREE, el) {
             const p = Math.min((zaman - gecisBas) / SURE, 1);
             u.uGecis.value = p * p * (3 - 2 * p);
             if (p >= 1) {
-                simdiki = sonraki; u.uDokuA.value = dokular[simdiki]; u.uGecis.value = 0;
+                simdiki = sonraki; u.uDokuA.value = dokular[simdiki][0]; u.uNormA.value = u.uNormB.value; u.uGecis.value = 0;
                 gecisBas = -1; sonDegisim = zaman;
             }
         } else if (zaman - sonDegisim > ARA) {
-            gec((simdiki + 1) % DOKULAR.length, zaman);
+            let s2 = (simdiki + 1) % HERO_DOKULAR.length;
+            while (!dokular[s2] && s2 !== simdiki) s2 = (s2 + 1) % HERO_DOKULAR.length;
+            gec(s2, zaman);
         }
         cizici.render(sahne, kamera);
         if (++kare === 2) el.classList.add('is-hazir');
@@ -225,8 +265,9 @@ async function dalgaliKumas(THREE, el) {
         cizici.render(sahne, kamera); el.classList.add('is-hazir');
         dugmeler.forEach((d) => d.addEventListener('click', () => {
             const i = Number(d.dataset.kumasSec);
-            if (!dokular[i]) return;
-            mat.uniforms.uDokuA.value = dokular[i]; simdiki = i; etiketle(i); cizici.render(sahne, kamera);
+            if (!dokular[i] || !dokular[i][0]) return;
+            mat.uniforms.uDokuA.value = dokular[i][0]; mat.uniforms.uNormA.value = dokular[i][1] || dokular[i][0];
+            simdiki = i; etiketle(i); cizici.render(sahne, kamera);
         }));
         new ResizeObserver(() => cizici.render(sahne, kamera)).observe(el);
         return;
@@ -350,7 +391,7 @@ async function topAcilimi(THREE, el) {
     const BAS = -BOY * 0.5;              // şeridin dünya x başlangıcı
 
     const yukleyici = new THREE.TextureLoader();
-    const dokular = await Promise.all(DOKULAR.map((d) => dokuYukle(THREE, yukleyici, d.ad)));
+    const dokular = await Promise.all(DOKULAR.map((d) => dokuYukle(THREE, yukleyici, `${d.ad}-${DOKU_BOYU}`, Math.min(8, cizici.capabilities.getMaxAnisotropy()))));
     if (!dokular[0]) return;
 
     const geo = new THREE.PlaneGeometry(BOY, EN, MOBIL ? 700 : 1100, 10);
