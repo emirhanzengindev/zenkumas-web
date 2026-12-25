@@ -70,6 +70,7 @@
             <nav class="hidden md:flex items-center gap-5 lg:gap-8 font-medium text-[15px]" aria-label="Ana menü">
                 <a href="index.html" class="nav-link" data-nav="index">Ana Sayfa</a>
                 <a href="#kartelalar" class="nav-link">Kartelalar</a>
+                <a href="#koltukta-dene" class="nav-link hidden xl:inline">Koltukta dene</a>
                 <a href="#toptan" class="nav-link hidden lg:inline">Toptan</a>
                 <a href="kumaslar.html" class="nav-link" data-nav="kumaslar">Kumaşlar</a>
                 <a href="hakkimizda.html" class="nav-link" data-nav="hakkimizda">Hakkımızda</a>
@@ -92,6 +93,7 @@
             <nav class="flex flex-col gap-4 font-medium" aria-label="Mobil menü">
                 <a href="index.html" class="nav-link" data-nav="index">Ana Sayfa</a>
                 <a href="#kartelalar" class="nav-link">Kartelalar</a>
+                <a href="#koltukta-dene" class="nav-link">Koltukta dene</a>
                 <a href="#toptan" class="nav-link">Toptan</a>
                 <a href="kumaslar.html" class="nav-link" data-nav="kumaslar">Kumaşlar</a>
                 <a href="hakkimizda.html" class="nav-link" data-nav="hakkimizda">Hakkımızda</a>
@@ -180,6 +182,48 @@
                     <!-- kartela-katalog.js doldurur -->
                 </div>
                 <p class="zk2-bos" data-kartela-bos hidden>Bu aramaya uyan kartela bulamadık. Kodu WhatsApp'tan yazın, bakıp size dönelim.</p>
+            </div>
+        </section>
+
+        <!-- KOLTUKTA DENEYİN: kumaşlarımız 3B koltuklarda (assets/js/koltuk-3d.js) -->
+        <section id="koltukta-dene" class="zk3 py-16 lg:py-24 scroll-mt-16 lg:scroll-mt-20" data-koltuk-dene data-koltuk="berjer" aria-labelledby="koltuk-baslik">
+            <div class="max-w-7xl mx-auto px-4 lg:px-8">
+                <div class="zk3__ust reveal">
+                    <p class="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-dark mb-3">Koltukta deneyin</p>
+                    <h2 id="koltuk-baslik" class="font-display text-3xl lg:text-5xl font-medium leading-tight">Kumaşı koltuğun <em class="zk3__vurgu">üzerinde</em> görün</h2>
+                    <p class="text-ink-soft mt-4 max-w-xl leading-relaxed">Bir koltuk ve kumaş seçin, koltuğu çevirip yakından bakın. Beğendiğiniz rengi numune sepetinize ekleyin.</p>
+                </div>
+                <div class="zk3__kart">
+                    <div class="zk3__sahne" data-koltuk-sahne>
+                        <img class="zk3__poster" src="assets/koltuk/poster.webp" alt="Mavi şal desen goblen kumaşla kaplanmış berjer" width="1280" height="860" loading="lazy" decoding="async">
+                        <canvas role="img" aria-label="3B koltuk görünümü. Sürükleyerek çevirin, yakınlaştırmak için kaydırın."></canvas>
+                        <div class="zk3__modeller" data-koltuk-modeller role="group" aria-label="Koltuk seçin"></div>
+                        <button type="button" class="zk3__sifirla" data-koltuk-sifirla aria-label="Görünümü sıfırla" title="Görünümü sıfırla">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                        </button>
+                        <p class="zk3__ipucu" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11V6a2 2 0 1 1 4 0v5"/><path d="M11 10V4a2 2 0 1 1 4 0v6"/><path d="M15 10V6a2 2 0 1 1 4 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 13a2 2 0 0 1 3-2.6l1 1.1"/></svg>
+                            Sürükleyerek çevirin, yakınlaştırın
+                        </p>
+                        <div class="zk3__yukleniyor" data-koltuk-yukleniyor hidden><span aria-hidden="true"></span>Koltuk hazırlanıyor…</div>
+                    </div>
+                    <div class="zk3__panel">
+                        <div class="zk3__secili" aria-live="polite">
+                            <p class="zk3__etiket">Seçili kumaş</p>
+                            <h3 data-koltuk-ad>Şal desen goblen</h3>
+                            <p data-koltuk-renk>Mavi · 728 ŞAL MAVİ</p>
+                        </div>
+                        <div class="zk3__kumaslar" data-koltuk-kumaslar role="group" aria-label="Kumaş seçin"></div>
+                        <div class="zk3__eylem">
+                            <button type="button" class="zk3__sepet" data-koltuk-sepet data-numune-kod="728 ŞAL MAVİ" data-kartela="ŞAL DESEN GOBLEN" aria-pressed="false">
+                                <span class="zk3__sepet-ekle">Numune sepetine ekle</span><span class="zk3__sepet-var">Sepette, çıkarmak için dokunun</span>
+                            </button>
+                            <a href="#kartelalar" class="zk3__link" data-koltuk-kartela data-kartela-id="k11">Kartelanın diğer renkleri</a>
+                        </div>
+                        <p class="zk3__not">Renkler ekranınıza göre biraz farklı görünebilir. Kesin renk için numune isteyin.</p>
+                    </div>
+                </div>
+                <p class="zk3__kaynak">3B koltuk modelleri: Wayfair ve Darmstadt Graphics Group (Eric Chadwick, Fran Calvente), <a href="https://creativecommons.org/licenses/by/4.0/deed.tr" target="_blank" rel="noopener">CC BY 4.0</a>. Kumaşları bizim kumaşlarımızla değiştirildi.</p>
             </div>
         </section>
 
@@ -442,6 +486,7 @@
     <script src="assets/js/numune-sepeti.js"></script>
     <script src="assets/js/kartela-katalog.js"></script>
     <script type="module" src="assets/js/kumas-3d.js"></script>
+    <script type="module" src="assets/js/koltuk-3d.js"></script>
 
     <!-- LIGHTBOX / FOTOĞRAF BÜYÜTME -->
     <div id="fabric-lightbox" aria-label="Kumaş fotoğrafı büyütme" aria-modal="true" role="dialog">

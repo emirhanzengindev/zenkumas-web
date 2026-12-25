@@ -99,3 +99,18 @@ Deploy to any static hosting service (Netlify, Vercel, GitHub Pages, etc.)
 - **Tailwind:** Herkese açık sayfalar artık tarayıcıda çalışan Tailwind CDN yerine sabit derlenmiş `assets/css/tailwind.css` kullanıyor (yönetim paneli CDN ile kalıyor). HTML ya da JS'te Tailwind sınıfı ekleyip değiştirdikten sonra yeniden derleyin:
   `npx tailwindcss@3 -c scripts/tailwind.config.js -i scripts/tailwind.in.css -o assets/css/tailwind.css --minify`
 - Kartela sayfaları: `node scripts/kartela-sayfalari.mjs`
+
+## Koltukta deneyin (3B)
+
+Ana sayfadaki "Koltukta deneyin" bölümü (`assets/js/koltuk-3d.js`) kumaşlarımızı üç
+3B koltukta gösterir. Bölüm ekrana yaklaşınca yüklenir; o zamana kadar
+`assets/koltuk/poster.webp` görünür. WebGL yoksa görsel ve kumaş seçimi kalır.
+
+- Modeller: `assets/koltuk/model/` (kaynak ve lisans: `LISANS.md`). Kumaş giydirilen
+  parçaların malzeme adı `KUMAS:` ile başlar.
+- Dokular: `assets/koltuk/doku/`. Desenli kumaşlar dikişsiz tekrar edecek şekilde
+  hazırlandı; kadife renkleri tek bir ince doku üzerine renk verilerek çiziliyor.
+- Yeni kumaş eklemek: `KUMASLAR` listesine bir satır ekleyin. `boy`, dokunun bir
+  tekrarının gerçek ölçüsüdür (metre); koltuktaki desen büyüklüğü buna göre ayarlanır.
+- three.js eklentileri (GLTFLoader, OrbitControls, RoomEnvironment, MeshoptDecoder)
+  r171 sürümünden tek dosyada: `assets/vendor/three-ekler.min.js`.
