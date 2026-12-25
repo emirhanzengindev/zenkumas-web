@@ -50,12 +50,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap&subset=latin,latin-ext" rel="stylesheet" />
 
     <!-- Tailwind -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="assets/js/theme.js"></script>
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/styles.css" />
     <link rel="stylesheet" href="assets/css/yeni-tasarim.css" />
     <link rel="preload" as="image" href="assets/textures/sal-1024.webp" />
+    <!-- Tailwind sabit derleme: eskiden tarayıcıda çalışan CDN gibi en sonda yüklenir -->
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
 </head>
 <body class="bg-cream text-ink">
 
@@ -143,10 +143,8 @@
                 <strong data-kumas-etiket>Şal desen goblen</strong>
                 <div class="zh__kumas-dugmeler" role="group" aria-label="Arka plandaki kumaşı değiştir">
                     <button type="button" class="ornek-sal" data-kumas-sec="0" aria-pressed="true" aria-label="Şal desen goblen"></button>
-                    <button type="button" class="ornek-kilim" data-kumas-sec="1" aria-pressed="false" aria-label="Kilim desen"></button>
-                    <button type="button" class="ornek-damask" data-kumas-sec="2" aria-pressed="false" aria-label="Damask"></button>
-                    <button type="button" class="ornek-cicekli" data-kumas-sec="3" aria-pressed="false" aria-label="Çiçekli goblen"></button>
-                    <button type="button" class="ornek-salkrem" data-kumas-sec="4" aria-pressed="false" aria-label="Krem şal desen"></button>
+                    <button type="button" class="ornek-damask" data-kumas-sec="1" aria-pressed="false" aria-label="Damask"></button>
+                    <button type="button" class="ornek-cicekli" data-kumas-sec="2" aria-pressed="false" aria-label="Çiçekli goblen"></button>
                 </div>
             </div>
         </section>

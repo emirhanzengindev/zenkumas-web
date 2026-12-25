@@ -22,18 +22,9 @@ export const DOKULAR = [
 // Giriş bölümündeki kumaşlar: orijinal çekimlerin en net karelerinden (hd: en büyük sürüm)
 export const HERO_DOKULAR = [
     { ad: 'sal', etiket: 'Şal desen goblen', hd: 1024 },
-    { ad: 'kilim', etiket: 'Kilim desen', hd: 1024 },
     { ad: 'damask', etiket: 'Damask', hd: 2048 },
     { ad: 'cicekli', etiket: 'Çiçekli goblen', hd: 1024 },
-    { ad: 'salkrem', etiket: 'Krem şal desen', hd: 1024 },
 ];
-
-function webglVar() {
-    try {
-        const c = document.createElement('canvas');
-        return !!(c.getContext('webgl2') || c.getContext('webgl'));
-    } catch { return false; }
-}
 
 function bostaCalistir(fn) {
     const calis = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 300));
@@ -49,9 +40,19 @@ function gorunurlukIzle(el, cb) {
     document.addEventListener('visibilitychange', guncelle);
 }
 
+// Görseller ImageBitmap olarak ana iş parçacığı dışında açılır (eskiden
+// GPU'ya yüklenirken ana iş parçacığında açılıyor, sayfayı bir an donduruyordu).
+function yukleyiciYap(THREE) {
+    if (typeof createImageBitmap !== 'function') return { tur: 'resim', l: new THREE.TextureLoader() };
+    const l = new THREE.ImageBitmapLoader();
+    l.setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none' });
+    return { tur: 'bitmap', l };
+}
 function dokuYukle(THREE, yukleyici, dosya, aniz = 4) {
     return new Promise((coz) => {
-        yukleyici.load(`assets/textures/${dosya}.webp`, (t) => {
+        yukleyici.l.load(`assets/textures/${dosya}.webp`, (g) => {
+            const t = yukleyici.tur === 'bitmap' ? new THREE.Texture(g) : g;
+            if (yukleyici.tur === 'bitmap') { t.flipY = false; t.needsUpdate = true; }
             t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
             t.colorSpace = THREE.NoColorSpace;
             t.anisotropy = aniz;
@@ -147,7 +148,7 @@ async function dalgaliKumas(THREE, el) {
     const kamera = new THREE.PerspectiveCamera(34, 1, 0.1, 50);
     kamera.position.set(0, 0, 9);
 
-    const yukleyici = new THREE.TextureLoader();
+    const yukleyici = yukleyiciYap(THREE);
     const aniz = cizici.capabilities.getMaxAnisotropy();
     // Doku boyu: geniş ve yoğun ekranda en büyük sürüm, zayıf cihazda küçüğü
     const zayif = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
@@ -161,7 +162,17 @@ async function dalgaliKumas(THREE, el) {
     const dokular = new Array(HERO_DOKULAR.length).fill(null);
     dokular[0] = await yukle(HERO_DOKULAR[0]);
     if (!dokular[0][0]) return;
-    HERO_DOKULAR.slice(1).forEach((d, i) => yukle(d).then((x) => { if (x[0]) dokular[i + 1] = x; }));
+    // Diğer kumaşlar ilk kare çizildikten sonra sırayla gelir ve boşta GPU'ya
+    // önceden yüklenir; geçiş anında takılma olmaz.
+    const arkadanYukle = async () => {
+        for (let i = 1; i < HERO_DOKULAR.length; i++) {
+            const x = await yukle(HERO_DOKULAR[i]);
+            if (!x[0]) continue;
+            await new Promise((r) => ('requestIdleCallback' in window ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 200)));
+            x.forEach((t) => t && cizici.initTexture(t));
+            dokular[i] = x;
+        }
+    };
 
     const seg = MOBIL ? [90, 60] : [160, 100];
     const geo = new THREE.PlaneGeometry(16, 10, seg[0], seg[1]);
@@ -270,13 +281,17 @@ async function dalgaliKumas(THREE, el) {
             simdiki = i; etiketle(i); cizici.render(sahne, kamera);
         }));
         new ResizeObserver(() => cizici.render(sahne, kamera)).observe(el);
+        arkadanYukle();
         return;
     }
     dugmeler.forEach((d) => d.addEventListener('click', () => { gec(Number(d.dataset.kumasSec), zaman); }));
+    // Gölgelendiriciler destekleyen tarayıcıda arka planda derlenir; o sırada durağan görsel görünür
+    try { await cizici.compileAsync(sahne, kamera); } catch { /* eski sürüm: ilk çizimde derlenir */ }
     gorunurlukIzle(el, (acik) => {
         if (acik && !calisiyor) { calisiyor = true; onceki = performance.now(); requestAnimationFrame(ciz); }
         else if (!acik) calisiyor = false;
     });
+    setTimeout(arkadanYukle, 1200);
 }
 
 // ------------------------------------------------------------
@@ -390,7 +405,7 @@ async function topAcilimi(THREE, el) {
     const ACIK_MIN = 0.35, ACIK_MAX = 12.5;
     const BAS = -BOY * 0.5;              // şeridin dünya x başlangıcı
 
-    const yukleyici = new THREE.TextureLoader();
+    const yukleyici = yukleyiciYap(THREE);
     const dokular = await Promise.all(DOKULAR.map((d) => dokuYukle(THREE, yukleyici, `${d.ad}-${DOKU_BOYU}`, Math.min(8, cizici.capabilities.getMaxAnisotropy()))));
     if (!dokular[0]) return;
 
@@ -492,6 +507,7 @@ async function topAcilimi(THREE, el) {
         cizici.render(sahne, kamera);
     }
 
+    try { await cizici.compileAsync(sahne, kamera); } catch { /* ilk çizimde derlenir */ }
     if (AZ_HAREKET) { sahneyiCiz(hedef); el.classList.add('is-hazir'); return; }
 
     window.addEventListener('scroll', () => { hedef = kaydirmaIlerleme(); }, { passive: true });
@@ -513,13 +529,22 @@ async function topAcilimi(THREE, el) {
 bostaCalistir(async () => {
     const hero = document.querySelector('[data-dalgali-kumas]');
     const top = document.querySelector('[data-top-acilimi]');
-    if ((!hero && !top) || !webglVar()) { document.documentElement.classList.add('webgl-yok'); return; }
+    if (!hero && !top) return;
     let THREE;
     try { THREE = await import('../vendor/three.module.min.js'); }
     catch (e) { console.warn('3B kütüphane yüklenemedi', e); document.documentElement.classList.add('webgl-yok'); return; }
     // Renkleri olduğu gibi kullanıyoruz (dokular ve çıktı doğrusal dönüşümsüz);
     // aksi halde onaltılık renkler koyulaşır.
     THREE.ColorManagement.enabled = false;
-    if (hero) dalgaliKumas(THREE, hero).catch((e) => console.warn('Dalgalı kumaş', e));
-    if (top) topAcilimi(THREE, top).catch((e) => console.warn('Top açılımı', e));
+    const hata = (ad) => (e) => { console.warn(ad, e); document.documentElement.classList.add('webgl-yok'); };
+    if (hero) dalgaliKumas(THREE, hero).catch(hata('Dalgalı kumaş'));
+    // Top sahnesi (ikinci WebGL bağlamı) ancak bölüme yaklaşınca kurulur
+    if (top) {
+        const io = new IntersectionObserver((g) => {
+            if (!g[0].isIntersecting) return;
+            io.disconnect();
+            topAcilimi(THREE, top).catch(hata('Top açılımı'));
+        }, { rootMargin: '600px 0px' });
+        io.observe(top);
+    }
 });

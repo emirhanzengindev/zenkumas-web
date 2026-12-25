@@ -96,3 +96,6 @@ Deploy to any static hosting service (Netlify, Vercel, GitHub Pages, etc.)
 - **Toptan:** kaydırdıkça açılan 3B kumaş topu (`kumas-3d.js → topAcilimi`).
 - three.js `assets/vendor/` altına konmuştur (MIT, bkz. `three-LICENSE.txt`); sayfa çizildikten sonra boşta yüklenir. WebGL yoksa ya da "hareketi azalt" seçiliyse durağan görseller gösterilir.
 - Yeni stiller: `assets/css/yeni-tasarim.css`.
+- **Tailwind:** Herkese açık sayfalar artık tarayıcıda çalışan Tailwind CDN yerine sabit derlenmiş `assets/css/tailwind.css` kullanıyor (yönetim paneli CDN ile kalıyor). HTML ya da JS'te Tailwind sınıfı ekleyip değiştirdikten sonra yeniden derleyin:
+  `npx tailwindcss@3 -c scripts/tailwind.config.js -i scripts/tailwind.in.css -o assets/css/tailwind.css --minify`
+- Kartela sayfaları: `node scripts/kartela-sayfalari.mjs`

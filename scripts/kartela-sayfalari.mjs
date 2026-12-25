@@ -78,10 +78,9 @@ function sayfa(k) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap&subset=latin,latin-ext" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="../assets/js/theme.js"></script>
     <link rel="stylesheet" href="../assets/css/styles.css" />
     <link rel="stylesheet" href="../assets/css/yeni-tasarim.css" />
+    <link rel="stylesheet" href="../assets/css/tailwind.css" />
 </head>
 <body class="bg-cream text-ink">
     <!-- Bu sayfa scripts/kartela-sayfalari.mjs ile üretildi; elle değiştirmeyin. -->
