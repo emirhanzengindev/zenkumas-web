@@ -83,7 +83,9 @@ html.zk2-kilit { overflow: hidden; }
     color: var(--zen-bronze-a);
 }
 .zh__ust::before { content: ''; width: 2rem; height: 1px; background: currentColor; }
+.zh__h1 { margin: 0; font: inherit; }
 .zh__baslik {
+    display: block;
     margin-top: 1.1rem;
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 500;
