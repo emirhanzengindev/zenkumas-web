@@ -26,10 +26,34 @@ const adMetni = (ad) => {
 };
 const kucuk = (s) => s.toLocaleLowerCase('tr');
 
+// Başlıkta kumaş adını tekrar etmemek için kısa tür (ör. "ŞAL DESEN GOBLEN Şal Desen Goblen ..." olmasın)
+const KISA_TUR = { k09: 'Minder Kumaşı', k11: 'Döşemelik Kumaş', k14: 'Döşemelik Kumaş', k15: 'Döşemelik Kumaş', k16: 'Kapitone Kadife Kumaş' };
+// Google başlığı ~60, açıklamayı ~155 karakterde keser
+function baslikYap(k, ad) {
+    const tur = KISA_TUR[k.id] || k.seoTur;
+    const adaylar = [
+        `${ad} ${tur}${k.renk ? `, ${k.renk} Renk` : ''} | Zen Tekstil`,
+        `${ad} ${tur} | Zen Tekstil`,
+        `${ad} ${tur.replace(/^Döşemelik /, '').replace(/ Döşemelik/, '')} | Zen Tekstil`,
+        `${ad} | Zen Tekstil`,
+    ];
+    return adaylar.find((b) => b.length <= 60) || adaylar[adaylar.length - 1];
+}
+function aciklamaYap(k, ad) {
+    const parcalar = [
+        `${ad}: ${k.kisa.replace(/\.$/, '')}${k.renk && !/\d|renk/i.test(k.kisa) ? `, ${k.renk} renk` : ''}.`,
+        "Bursa'dan top ve metre ile satış, her ile kargo.",
+        "Numune ve fiyat için WhatsApp'tan yazın.",
+    ];
+    let metin = parcalar[0];
+    for (const p of parcalar.slice(1)) if ((metin + ' ' + p).length <= 155) metin += ' ' + p;
+    return metin;
+}
+
 function sayfa(k) {
     const ad = adMetni(k.ad);
-    const baslik = `${ad} ${k.seoTur}${k.renk ? `, ${k.renk} Renk` : ''} | Zen Tekstil Bursa`;
-    const aciklama = `${k.uzun} Bursa'dan top ve metre ile satış, Türkiye'nin her yerine kargo. Fiyat ve numune için WhatsApp'tan yazın.`;
+    const baslik = baslikYap(k, ad);
+    const aciklama = aciklamaYap(k, ad);
     const url = `${SITE}/kartela/${k.slug}.html`;
     const ogResim = `${SITE}/assets/kartela/og/${k.id}.jpg`;
     const waMetin = encodeURIComponent(`Merhaba, ${k.ad} kartelası için fiyat ve numune bilgisi alabilir miyim?`);
