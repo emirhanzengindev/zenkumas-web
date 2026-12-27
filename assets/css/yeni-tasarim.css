@@ -437,6 +437,8 @@ html.zk2-kilit { overflow: hidden; }
     background: rgba(255, 255, 255, .78); backdrop-filter: blur(10px); border-radius: 999px;
     box-shadow: 0 8px 24px -14px rgba(34, 30, 25, .5);
 }
+.zk3__modeller { max-width: calc(100% - 5rem); overflow-x: auto; scrollbar-width: none; }
+.zk3__modeller::-webkit-scrollbar { display: none; }
 .zk3__modeller button {
     font-size: .85rem; font-weight: 600; padding: .5rem .95rem; border-radius: 999px; color: #5c5246;
     transition: background .2s, color .2s; white-space: nowrap;
@@ -519,8 +521,9 @@ html.zk2-kilit { overflow: hidden; }
 @media (max-width: 767px) {
     .zk3__kart { border-radius: 1.1rem; margin-top: 1.5rem; }
     .zk3__sahne { aspect-ratio: 4 / 4.2; min-height: 0; }
-    .zk3__modeller { left: .6rem; right: .6rem; top: .6rem; justify-content: space-between; }
-    .zk3__modeller button { flex: 1; padding: .5rem .4rem; font-size: .78rem; }
+    .zk3__modeller { left: .6rem; right: .6rem; top: .6rem; max-width: none; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+    .zk3__modeller::-webkit-scrollbar { display: none; }
+    .zk3__modeller button { flex: 0 0 auto; padding: .5rem .8rem; font-size: .78rem; scroll-snap-align: start; }
     .zk3__sifirla { top: auto; bottom: .7rem; right: .7rem; width: 2.3rem; height: 2.3rem; }
     .zk3__ipucu { bottom: .8rem; font-size: .74rem; }
     .zk3__panel { padding: 1.25rem 1rem 1.4rem; gap: 1rem; }

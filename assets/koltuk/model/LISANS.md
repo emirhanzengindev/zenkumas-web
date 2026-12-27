@@ -22,3 +22,11 @@ Lisans metni: https://creativecommons.org/licenses/by/4.0/legalcode
 - Berjerin altındaki etiket parçası çıkarıldı.
 - Malzeme varyantları ve ışıklar çıkarıldı, dokular 1024 piksele küçültülüp WebP'ye
   çevrildi, geometri meshopt ile sıkıştırıldı (@gltf-transform).
+
+## Kendi modellerimiz
+
+| Dosya | Açıklama | Lisans |
+| --- | --- | --- |
+| kose-takimi.glb | L köşe takımı, 2,8 x 1,9 m | Zen Tekstil için üretildi (scripts/koltuk-modeller.mjs), dış kaynak yok |
+| yemek-sandalyesi.glb | Döşemeli oturak ve sırtlı yemek sandalyesi | Zen Tekstil için üretildi (scripts/koltuk-modeller.mjs), dış kaynak yok |
+
