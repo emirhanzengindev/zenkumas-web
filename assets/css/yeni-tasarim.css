@@ -463,6 +463,19 @@ html.zk2-kilit { overflow: hidden; }
     padding: .6rem 1rem; border-radius: 999px; box-shadow: 0 10px 30px -16px rgba(34, 30, 25, .6);
 }
 .zk3__yukleniyor[hidden] { display: none; }
+/* Sahnedeki kumaş etiketi (seçilen kumaşın adı ve kodu) */
+.zk3__etiketcik {
+    position: absolute; left: 1rem; bottom: 1rem; display: flex; flex-direction: column; gap: .1rem; max-width: 60%;
+    padding: .55rem .9rem; border-radius: .9rem; background: rgba(255, 255, 255, .8); backdrop-filter: blur(10px);
+    box-shadow: 0 10px 28px -16px rgba(34, 30, 25, .55); pointer-events: none; color: var(--zen-ink);
+}
+.zk3__etiketcik span { font-size: .78rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zk3__etiketcik b { font-size: .7rem; font-weight: 700; letter-spacing: .08em; color: var(--zen-bronze-k); }
+.zk3__etiketcik.is-yeni { animation: zk3-etiket .55s cubic-bezier(.2, .8, .2, 1); }
+@keyframes zk3-etiket { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.zk3.is-webgl-yok .zk3__etiketcik, .zk3.poster-cek .zk3__etiketcik { display: none; }
+.zk3:not(.is-dokunuldu) .zk3__etiketcik { bottom: 3.6rem; }
+@media (min-width: 768px) { .zk3:not(.is-dokunuldu) .zk3__etiketcik { bottom: 1rem; } }
 .zk3__yukleniyor span { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid rgba(34, 30, 25, .2); border-top-color: var(--zen-bronze); animation: zk3-don .8s linear infinite; }
 @keyframes zk3-don { to { transform: rotate(360deg); } }
 
@@ -480,6 +493,7 @@ html.zk2-kilit { overflow: hidden; }
 .zk3-ornek[data-kadife] {
     background: radial-gradient(120% 120% at 30% 25%, color-mix(in srgb, var(--ornek) 70%, #fff) 0%, var(--ornek) 45%, color-mix(in srgb, var(--ornek) 80%, #000) 100%);
 }
+.zk3-ornek[data-renkli] { background-color: var(--ornek); background-blend-mode: multiply; }
 .zk3-ornek:hover { transform: scale(1.08); }
 .zk3-ornek[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--zen-ink); }
 .zk3__eylem { display: flex; flex-direction: column; gap: .75rem; margin-top: auto; }
@@ -511,7 +525,21 @@ html.zk2-kilit { overflow: hidden; }
     .zk3__ipucu { bottom: .8rem; font-size: .74rem; }
     .zk3__panel { padding: 1.25rem 1rem 1.4rem; gap: 1rem; }
     .zk3__secili h3 { font-size: 1.3rem; }
-    .zk3-ornek { width: 2.5rem; height: 2.5rem; }
+    .zk3-ornek { width: 2.5rem; height: 2.5rem; flex: 0 0 auto; }
+    /* Telefonda kumaşlar koltuğun hemen altında, her grup tek satırda yana kayar:
+       kumaş seçerken koltuk ekrandan çıkmaz */
+    .zk3__secili { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .zk3__panel { gap: .85rem; }
+    .zk3__kumaslar { gap: .6rem; }
+    .zk3-grup__ad { margin-bottom: .3rem; }
+    .zk3-grup__liste { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: .3rem .2rem .3rem .3rem; margin: -.3rem -.2rem -.3rem -.3rem; scroll-snap-type: x proximity; }
+    .zk3-grup__liste::-webkit-scrollbar { display: none; }
+    .zk3-ornek { scroll-snap-align: start; }
+    .zk3__etiketcik { left: .7rem; bottom: .7rem; max-width: 70%; }
+    .zk3:not(.is-dokunuldu) .zk3__etiketcik { bottom: 3.2rem; }
+    /* sabit düğmeler kumaş panelinin üstüne binmesin */
+    #chatbot-toggle, a[aria-label="WhatsApp ile bize yazın"] { transition: transform .35s ease, opacity .35s ease; }
+    .zk3-panel-acik #chatbot-toggle, .zk3-panel-acik a[aria-label="WhatsApp ile bize yazın"] { transform: translateY(5.5rem); opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) {
     .zk3__sahne canvas, .zk3__poster { transition: none; }

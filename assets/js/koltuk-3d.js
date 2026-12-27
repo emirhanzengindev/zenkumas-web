@@ -8,44 +8,16 @@
 // assets/koltuk/model/LISANS.md
 // ============================================================
 
+import { gecisEkle, gecisUniformlari, kumasiUygula, gecisHazirla, gecisEgri } from './kumas-gecis.js';
+import { KOLTUKLAR, KUMASLAR } from './koltuk-kumaslar.js';
+
+export { KOLTUKLAR, KUMASLAR };
+
 const KOK = (window.ZEN_KOK || '') + 'assets/koltuk/';
 const MOBIL = window.matchMedia('(max-width: 767px)').matches;
 const AZ_HAREKET = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Zayıf cihazlarda hafif sürüm: küçük dokular, düşük çözünürlük
 const HAFIF = MOBIL || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-
-// Koltuklar. on: modelin ön yüzünün baktığı yön (+z), aci: ilk bakış açısı (derece)
-export const KOLTUKLAR = [
-    { id: 'berjer', ad: 'Berjer', dosya: 'model/berjer.glb', aci: 28, yukseklik: 16, uzaklik: 1.12 },
-    { id: 'kanepe-modern', ad: 'Modern kanepe', dosya: 'model/kanepe-modern.glb', aci: 24, yukseklik: 14, uzaklik: 1 },
-    { id: 'kanepe-klasik', ad: 'Klasik kanepe', dosya: 'model/kanepe-klasik.glb', aci: 22, yukseklik: 12, uzaklik: 1 },
-];
-
-// Kumaşlar. boy: dokunun bir tekrarının gerçek ölçüsü (metre).
-// Kadife renkleri ASYA kartelası fotoğrafından ölçüldü (yaklaşık).
-const KADIFE = (kod, renkAd, renk) => ({
-    id: kod.toLowerCase().replace(/\s+/g, '-'), grup: 'Kadife', ad: 'ASYA kadife', renkAd, kod,
-    kartela: 'ASYA · ETUVA', kartelaId: 'k10', doku: 'kadife', renk, boy: 0.22, tur: 'kadife',
-});
-export const KUMASLAR = [
-    { id: 'sal-mavi', grup: 'Desenli', ad: 'Şal desen goblen', renkAd: 'Mavi', kod: '728 ŞAL MAVİ', kartela: 'ŞAL DESEN GOBLEN', kartelaId: 'k11', doku: 'sal', boy: 0.34, tur: 'goblen' },
-    { id: 'damask-gri', grup: 'Desenli', ad: 'Damask', renkAd: 'Gri', kod: null, kartela: 'TİBET · BEYLERBEYİ', kartelaId: 'k12', doku: 'damask', boy: 0.40, tur: 'damask' },
-    KADIFE('ASYA 01', 'Krem', '#cbbda2'),
-    KADIFE('ASYA 02', 'Vizon', '#8c7c69'),
-    KADIFE('ASYA 06', 'Gri', '#5f5851'),
-    KADIFE('ETUVA 2089', 'Gül kurusu', '#6b4b48'),
-    KADIFE('ASYA 11', 'Bordo', '#4a171d'),
-    KADIFE('ASYA 12', 'Hardal', '#946821'),
-    KADIFE('ASYA 15', 'Haki', '#564934'),
-    KADIFE('ETUVA 2093', 'Zümrüt', '#0b2421'),
-    KADIFE('ASYA 18', 'Lacivert', '#0c1829'),
-];
-
-const srgbLin = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
-function hexLin(hex) {
-    const n = parseInt(hex.slice(1), 16);
-    return [srgbLin(((n >> 16) & 255) / 255), srgbLin(((n >> 8) & 255) / 255), srgbLin((n & 255) / 255)];
-}
 
 // ---------------- Arayüz (WebGL'den bağımsız) ----------------
 function arayuz(kok) {
@@ -64,8 +36,8 @@ function arayuz(kok) {
                 <button type="button" class="zk3-ornek" data-koltuk-kumas="${i}" aria-pressed="${i === 0}"
                     title="${esc(k.ad + ' · ' + k.renkAd + (k.kod ? ' · ' + k.kod : ''))}"
                     aria-label="${esc(k.ad + ', ' + k.renkAd)}"
-                    style="${k.doku === 'kadife' ? `--ornek:${k.renk}` : `background-image:url('${KOK}doku/${k.doku}-k.webp')`}"
-                    ${k.doku === 'kadife' ? 'data-kadife' : ''}></button>`).join('')}
+                    style="${k.doku === 'kadife' ? `--ornek:${k.renk}` : `${k.renk ? `--ornek:${k.renk};` : ''}background-image:url('${KOK}doku/${k.doku}-k.webp')`}"
+                    ${k.doku === 'kadife' ? 'data-kadife' : k.renk ? 'data-renkli' : ''}></button>`).join('')}
             </div>
         </div>`).join('');
     return { modelKap, kumasKap };
@@ -73,6 +45,13 @@ function arayuz(kok) {
 
 function bilgiGuncelle(kok, kumas) {
     kok.querySelector('[data-koltuk-ad]').textContent = kumas.ad;
+    // sahnedeki küçük etiket: yeni kumaşla birlikte kayarak değişir
+    const etiket = kok.querySelector('[data-koltuk-etiketcik]');
+    if (etiket) {
+        etiket.querySelector('[data-koltuk-etiketcik-ad]').textContent = `${kumas.ad} · ${kumas.renkAd}`;
+        etiket.querySelector('[data-koltuk-etiketcik-kod]').textContent = kumas.kod || kumas.kartela;
+        etiket.classList.remove('is-yeni'); void etiket.offsetWidth; etiket.classList.add('is-yeni');
+    }
     kok.querySelector('[data-koltuk-renk]').textContent = kumas.renkAd + (kumas.kod ? ` · ${kumas.kod}` : '');
     const sepet = kok.querySelector('[data-koltuk-sepet]');
     const kod = kumas.kod || `${kumas.ad} (${kumas.renkAd.toLowerCase()})`;
@@ -155,9 +134,16 @@ async function sahneKur(kok, durum) {
         return p;
     }
     function kumasDokulari(k) {
-        const ad = k.doku === 'kadife' ? 'kadife' : `${k.doku}-${dokuBoy}`;
+        // renklendirilen gri dokuların tek boyu var; desenlilerin cihaza göre iki boyu
+        const ad = k.renk ? k.doku : `${k.doku}-${dokuBoy}`;
         return Promise.all([doku(`${ad}.webp`, true), doku(`${k.doku}-n.webp`, false)]);
     }
+
+    // Kumaş geçişi: tüm kumaş parçalarının ortak uniform'ları (kumas-gecis.js)
+    const gecisU = gecisUniformlari(THREE);
+    let anim = null;          // sürmekte olan geçiş
+    let uygulanan = null;     // parçalarda şu an kalıcı olan kumaş
+    let gecisYonu = 1;
 
     // Model
     const gltf = new E.GLTFLoader();
@@ -196,6 +182,7 @@ async function sahneKur(kok, durum) {
                     if (m && m.name && m.name.startsWith('KUMAS:')) {
                         const s = new THREE.Vector3(); o.getWorldScale(s);
                         const yeni = new THREE.MeshPhysicalMaterial({ name: m.name, aoMap: m.aoMap || null, aoMapIntensity: 1 });
+                        gecisEkle(yeni, gecisU);
                         o.material = yeni;
                         parcalar.push({ mesh: o, mpuv: metrePerUV(o.geometry) * ((s.x + s.y + s.z) / 3) });
                     } else if (m) {
@@ -237,35 +224,27 @@ async function sahneKur(kok, durum) {
 
     function kumasUygula(k, dokular) {
         const [harita, normal] = dokular;
-        const kadife = k.tur === 'kadife';
-        for (const p of kumasParcalari) {
-            const m = p.mesh.material;
-            const tekrar = p.mpuv / k.boy;
-            const h = harita.clone(); h.repeat.set(tekrar, tekrar);
-            const n = normal.clone(); n.repeat.set(tekrar, tekrar);
-            if (m.map) m.map.dispose();
-            if (m.normalMap) m.normalMap.dispose();
-            m.map = h; m.normalMap = n;
-            if (kadife) {
-                const c = hexLin(k.renk).map((v) => Math.min(1, v / 0.9));
-                m.color.setRGB(c[0], c[1], c[2]);
-                m.roughness = 1.0;
-                m.sheen = 1.0;
-                m.sheenRoughness = 0.42;
-                const sc = hexLin(k.renk).map((v) => Math.min(1, v * 1.1 + 0.045));
-                m.sheenColor.setRGB(sc[0], sc[1], sc[2]);
-                m.normalScale.set(0.35, 0.35);
-            } else {
-                m.color.setRGB(1, 1, 1);
-                m.roughness = 0.82;
-                m.sheen = k.tur === 'damask' ? 0.55 : 0.4;
-                m.sheenRoughness = 0.55;
-                m.sheenColor.setRGB(0.32, 0.32, 0.32);
-                m.normalScale.set(0.8, 0.8);
-            }
-            m.specularIntensity = kadife ? 0.06 : 0.3;
-            m.needsUpdate = true;
-        }
+        for (const p of kumasParcalari) kumasiUygula(p.mesh.material, k, harita, normal, p.mpuv / k.boy);
+        uygulanan = { k, dokular };
+    }
+    function gecisBitir() {
+        if (!anim) return;
+        const a = anim; anim = null;
+        kumasUygula(a.k, a.dokular);
+        gecisU.uGecis.value = -1;
+    }
+    // Yeni kumaşı koltuğun bir kolundan başlatıp yüzeye yay
+    function gecisBaslat(k, dokular) {
+        gecisBitir();
+        if (!uygulanan || AZ_HAREKET || !aktifModel) { kumasUygula(k, dokular); return; }
+        const { boyut } = aktifModel.model;
+        gecisYonu = -gecisYonu;
+        const merkez = new THREE.Vector3(gecisYonu * boyut.x * 0.5, boyut.y * 0.78, boyut.z * 0.15);
+        const yaricap = Math.hypot(boyut.x, boyut.y * 0.8, boyut.z) * 0.95;
+        gecisHazirla(gecisU, k, dokular[0], dokular[1], uygulanan.k.boy, merkez, yaricap);
+        anim = { k, dokular, t0: performance.now(), sure: 1700 };
+        sonEtkilesim = performance.now() - 7200; // otomatik dönüş geçiş boyunca dursun
+        kontrol.autoRotate = false;
     }
 
     // Çizim: yalnızca bir şey değişince (kontrol, geçiş, otomatik dönüş)
@@ -276,6 +255,11 @@ async function sahneKur(kok, durum) {
         istek = false;
         const dt = Math.min(0.05, (t - onceki) / 1000); onceki = t;
         let devam = false;
+        if (anim) {
+            const t = Math.min(1, (performance.now() - anim.t0) / anim.sure);
+            gecisU.uGecis.value = gecisEgri(t);
+            if (t >= 1) gecisBitir(); else devam = true;
+        }
         if (gecis) {
             gecis.t = Math.min(1, gecis.t + dt / 0.9);
             const e = 1 - Math.pow(1 - gecis.t, 3);
@@ -308,8 +292,10 @@ async function sahneKur(kok, durum) {
     async function modelSec(i, ani) {
         goster(true);
         const model = await modelYukle(i);
+        gecisBitir();
         if (aktifModel) sahne.remove(aktifModel.model.grup);
         aktifModel = { i, model };
+        uygulanan = null; // yeni modelin parçaları: kumaş doğrudan uygulanır
         kumasParcalari = model.parcalar;
         sahne.add(model.grup);
         golge.hesapla(sahne, model.grup, model.boyut);
@@ -324,7 +310,7 @@ async function sahneKur(kok, durum) {
         const k = KUMASLAR[i];
         const d = await kumasDokulari(k);
         if (sira !== kumasSirasi) return;
-        kumasUygula(k, d);
+        gecisBaslat(k, d);
         // Gölgelendiricileri arka planda derle: ilk çizimde sayfa takılmasın
         try { await renderer.compileAsync(sahne, kamera); } catch { /* eski tarayıcı: ilk çizimde derlenir */ }
         if (sira === kumasSirasi) iste();
@@ -433,6 +419,7 @@ function baslat() {
     kumasKap.addEventListener('click', (e) => {
         const b = e.target.closest('[data-koltuk-kumas]'); if (!b) return;
         const i = +b.dataset.koltukKumas;
+        if (i === durum.kumas) return;
         durum.kumas = i; secimGoster(kumasKap, 'data-koltuk-kumas', i);
         bilgiGuncelle(kok, KUMASLAR[i]);
         if (sahne) sahne.kumasSec(i);
@@ -450,6 +437,13 @@ function baslat() {
             if (!s) kok.classList.add('is-webgl-yok');
         }).catch(() => kok.classList.add('is-webgl-yok'));
     };
+    // Telefonda kumaş paneli ekrandayken sabit WhatsApp ve sohbet düğmeleri kenara çekilsin (kumaşların üstüne binmesin)
+    const panel = kok.querySelector('.zk3__panel');
+    if (panel && MOBIL) {
+        new IntersectionObserver(([g]) => document.documentElement.classList.toggle('zk3-panel-acik', g.isIntersecting),
+            { rootMargin: '-15% 0px -15% 0px' }).observe(panel);
+    }
+
     new IntersectionObserver((g, io) => {
         if (!g.some((x) => x.isIntersecting)) return;
         io.disconnect();
