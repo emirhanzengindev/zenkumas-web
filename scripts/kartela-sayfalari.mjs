@@ -88,7 +88,9 @@ function sayfa(k) {
     <title>${esc(baslik)}</title>
     <meta name="description" content="${esc(aciklama)}" />
     <link rel="canonical" href="${url}" />
-    <link rel="icon" href="../favicon.ico" />
+    <link rel="icon" href="../favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Zen Tekstil" />
     <meta property="og:locale" content="tr_TR" />
