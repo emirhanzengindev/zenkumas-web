@@ -10,7 +10,7 @@ export const KOLTUKLAR = [
     { id: 'kanepe-klasik', ad: 'Klasik kanepe', dosya: 'model/kanepe-klasik.glb', aci: 22, yukseklik: 12, uzaklik: 1 },
     // Kendi modellerimiz (scripts/koltuk-modeller.mjs)
     { id: 'kose-takimi', ad: 'Köşe takımı', dosya: 'model/kose-takimi.glb', aci: 34, yukseklik: 22, uzaklik: 1.02 },
-    { id: 'yemek-sandalyesi', ad: 'Yemek sandalyesi', dosya: 'model/yemek-sandalyesi.glb', aci: 32, yukseklik: 18, uzaklik: 1.05 },
+    { id: 'yemek-sandalyesi', ad: 'Yemek sandalyesi', dosya: 'model/yemek-sandalyesi.glb', aci: 32, yukseklik: 18, uzaklik: 1.2 },
 ];
 
 // Kumaşlar. boy: dokunun bir tekrarının gerçek ölçüsü (metre).
